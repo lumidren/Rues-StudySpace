@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 13: Functions: Reusable Tools | Python for Accountants</title>
+<meta name="description" content="Week 13 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-12.html">← Week 12</a><a class="pill" href="week-14.html">Week 14 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 13 · Python Lecture 9 · Slides 106–118</div>
+  <h1>Functions: Reusable Tools</h1>
+  <div class="sub">Write a calculation once, give it a name, use it everywhere</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p><code>def</code> <b>builds</b> a tool but doesn't use it, and <b>calling it</b> by name runs it. <code>return</code> <b>hands the answer back</b> so you can keep using it, while <code>print</code> only shows it. A function with no return gives back <b>None</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>Why functions? Stop repeating yourself</h3><p class="analogy"><span>Think of it like</span>an Excel formula you write once and drag down 1,000 rows. Fix it in one place and every row is fixed.</p><p>Copying the same calculation again and again is where mistakes creep in. A function lets you write it once, give it a name, and reuse it.</p><p>Look at the second number in the output: that's the Week 7 decimal surprise again. This is exactly why the next examples put <code>round()</code> inside the function: you fix it once and every call is fixed.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-com"># Without a function: repeated code</span>
+tax1 = <span class="tk-num">1000</span> * <span class="tk-num">0.14</span>
+tax2 = <span class="tk-num">2500</span> * <span class="tk-num">0.14</span>
+tax3 = <span class="tk-num">750</span> * <span class="tk-num">0.14</span>
+
+<span class="tk-com"># With a function: write it once</span>
+<span class="tk-kw">def</span> calculate_tax(price):
+    <span class="tk-kw">return</span> price * <span class="tk-num">0.14</span>
+
+<span class="tk-bi">print</span>(calculate_tax(<span class="tk-num">1000</span>), calculate_tax(<span class="tk-num">2500</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">140.0 350.00000000000006</pre></div></div></article><article class="card sec"><h3><span class="num">2</span>Anatomy of a function</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody><tr><td><code>def</code></td><td>the keyword that says “I'm defining a function”</td></tr><tr><td><code>calculate_tax</code></td><td>the function's name (you choose it)</td></tr><tr><td><code>(price)</code></td><td>the <b>parameter</b>: the input the function needs</td></tr><tr><td><code>:</code></td><td>starts the body, just like if and for</td></tr><tr><td>indented lines</td><td>the body: the steps of the calculation</td></tr><tr><td><code>return</code></td><td>sends the result back to whoever called it</td></tr></tbody></table></div><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> calculate_tax(price):
+    tax = price * <span class="tk-num">0.14</span>
+    <span class="tk-kw">return</span> tax</code></pre></div></div></article><article class="card sec"><h3><span class="num">3</span>Calling a function</h3><p>Defining a function does <b>nothing</b> by itself. You run it by <b>calling</b> it with a value in brackets, and you can call it as many times as you like.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> calculate_total(price):
+    tax = price * <span class="tk-num">0.14</span>
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price + tax, <span class="tk-num">2</span>)
+
+<span class="tk-bi">print</span>(calculate_total(<span class="tk-num">1000</span>))
+<span class="tk-bi">print</span>(calculate_total(<span class="tk-num">2500</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1140.0
+2850.0</pre></div></div></article><article class="card sec"><h3><span class="num">4</span>Several parameters</h3><p>Separate parameters with commas, and <b>pass the values in the same order</b>. The first value goes into the first parameter.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> net_salary(basic, deductions):
+    <span class="tk-kw">return</span> basic - deductions
+
+<span class="tk-bi">print</span>(net_salary(<span class="tk-num">8000</span>, <span class="tk-num">500</span>))
+<span class="tk-bi">print</span>(net_salary(<span class="tk-num">12000</span>, <span class="tk-num">1350</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">7500
+10650</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>print vs return</h3><p class="analogy"><span>Think of it like</span>a colleague who <b>reads a number out loud</b> (print) versus one who <b>hands you the paper</b> with the number on it (return). Only the paper can go into your next calculation.</p><ul><li><code>print()</code> only shows a value on the screen.</li><li><code>return</code> hands the value back so you can store it and calculate with it.</li><li>No return means the function gives back <code>None</code>.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> show_tax(price):
+    <span class="tk-bi">print</span>(price * <span class="tk-num">0.10</span>)
+
+<span class="tk-kw">def</span> get_tax(price):
+    <span class="tk-kw">return</span> price * <span class="tk-num">0.10</span>
+
+a = show_tax(<span class="tk-num">1000</span>)
+b = get_tax(<span class="tk-num">1000</span>)
+<span class="tk-bi">print</span>(a)
+<span class="tk-bi">print</span>(b + <span class="tk-num">50</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">100.0
+None
+150.0</pre></div></div><p class="say"><span>Say it like this</span>“Print is for your eyes. Return is for the next line of code.”</p></article><article class="card sec"><h3><span class="num">6</span>Default values</h3><p>Give a parameter a normal value like <code>tax_rate=0.14</code>. If the caller doesn't pass it, the default is used. They can still override it.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> add_vat(price, tax_rate=<span class="tk-num">0.14</span>):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price * (<span class="tk-num">1</span> + tax_rate), <span class="tk-num">2</span>)
+
+<span class="tk-bi">print</span>(add_vat(<span class="tk-num">1000</span>))
+<span class="tk-bi">print</span>(add_vat(<span class="tk-num">1000</span>, <span class="tk-num">0.05</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1140.0
+1050.0</pre></div></div></article><article class="card sec"><h3><span class="num">7</span>Worked example: invoice batch processor</h3><p>Two functions and a loop: add VAT to each invoice and label it Low, Medium or High.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> calculate_total(price, tax_rate=<span class="tk-num">0.14</span>):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price * (<span class="tk-num">1</span> + tax_rate), <span class="tk-num">2</span>)
+
+<span class="tk-kw">def</span> classify(total):
+    <span class="tk-kw">if</span> total &gt; <span class="tk-num">10000</span>:
+        <span class="tk-kw">return</span> <span class="tk-str">&quot;High&quot;</span>
+    <span class="tk-kw">elif</span> total &gt; <span class="tk-num">2000</span>:
+        <span class="tk-kw">return</span> <span class="tk-str">&quot;Medium&quot;</span>
+    <span class="tk-kw">else</span>:
+        <span class="tk-kw">return</span> <span class="tk-str">&quot;Low&quot;</span>
+
+<span class="tk-kw">for</span> price <span class="tk-kw">in</span> [<span class="tk-num">1500</span>, <span class="tk-num">8200</span>, <span class="tk-num">12000</span>]:
+    total = calculate_total(price)
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{price}</span> -&gt; <span class="ph">{total:,.2f}</span> (<span class="ph">{classify(total)}</span>)&quot;</span>)</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">1500 -&gt; 1,710.00 (Low)
+8200 -&gt; 9,348.00 (Medium)
+12000 -&gt; 13,680.00 (High)</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li>Writing <code>def</code> doesn't run anything. Nothing happens until you call it.</li><li>If the function <i>prints</i> instead of <i>returning</i>, storing its result gives you <b>None</b>.</li><li>Parameter order matters: <code>net_salary(500, 8000)</code> gives −7500.</li><li>Code after <code>return</code> in the same block never runs, because return leaves the function immediately.</li><li>Writing a function's name without <code>()</code> doesn't call it.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 9 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">Which keyword defines a function?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>function</span></button><button class="opt" data-ok="1"><b>B</b><span>def</span></button><button class="opt" data-ok="0"><b>C</b><span>define</span></button><button class="opt" data-ok="0"><b>D</b><span>func</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Every function starts with def.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">What's the difference between print and return?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>They are the same</span></button><button class="opt" data-ok="1"><b>B</b><span>return sends a value back; print only displays it</span></button><button class="opt" data-ok="0"><b>C</b><span>print sends a value back; return displays it</span></button><button class="opt" data-ok="0"><b>D</b><span>return can only be used once per program</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Only a returned value can be stored and used in later calculations.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> add_vat(price, tax_rate=<span class="tk-num">0.14</span>):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price * (<span class="tk-num">1</span> + tax_rate), <span class="tk-num">2</span>)
+
+<span class="tk-bi">print</span>(add_vat(<span class="tk-num">1000</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1000</span></button><button class="opt" data-ok="0"><b>B</b><span>140.0</span></button><button class="opt" data-ok="1"><b>C</b><span>1140.0</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> No rate is passed, so the default 0.14 is used: 1000 × 1.14.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> double(x):
+    <span class="tk-kw">return</span> x * <span class="tk-num">2</span>
+
+<span class="tk-bi">print</span>(double(double(<span class="tk-num">5</span>)))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>10</span></button><button class="opt" data-ok="1"><b>B</b><span>20</span></button><button class="opt" data-ok="0"><b>C</b><span>25</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The inner call runs first: double(5) = 10, then double(10) = 20.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What appears on the screen?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> show(x):
+    <span class="tk-bi">print</span>(x)
+
+r = show(<span class="tk-num">7</span>)
+<span class="tk-bi">print</span>(r)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>7 then 7</span></button><button class="opt" data-ok="1"><b>B</b><span>7 then None</span></button><button class="opt" data-ok="0"><b>C</b><span>None only</span></button><button class="opt" data-ok="0"><b>D</b><span>7 only</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> show prints 7, but it has no return, so r is None.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> net_salary(basic, deductions):
+    <span class="tk-kw">return</span> basic - deductions
+
+<span class="tk-bi">print</span>(net_salary(<span class="tk-num">500</span>, <span class="tk-num">8000</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>7500</span></button><button class="opt" data-ok="1"><b>B</b><span>-7500</span></button><button class="opt" data-ok="0"><b>C</b><span>8500</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The values go in order: basic = 500, deductions = 8000.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> greet():
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Hi&quot;</span>)
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Start&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Hi</span></button><button class="opt" data-ok="1"><b>B</b><span>Start</span></button><button class="opt" data-ok="0"><b>C</b><span>Hi then Start</span></button><button class="opt" data-ok="0"><b>D</b><span>Nothing</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> greet is defined but never called, so only Start appears.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">def</span> fee(amount, rate=<span class="tk-num">0.02</span>):
+    <span class="tk-kw">return</span> amount * rate
+
+<span class="tk-bi">print</span>(fee(<span class="tk-num">5000</span>, <span class="tk-num">0.05</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>100.0</span></button><button class="opt" data-ok="1"><b>B</b><span>250.0</span></button><button class="opt" data-ok="0"><b>C</b><span>5000</span></button><button class="opt" data-ok="0"><b>D</b><span>0.05</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The 0.05 overrides the default 0.02: 5000 × 0.05 = 250.0.</div>
+</div><div class="q card" data-q="9">
+  <div class="q-head"><span class="qn">Q9</span><div class="q-text">What does a function return if it has no return line?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>0</span></button><button class="opt" data-ok="0"><b>B</b><span>An empty string</span></button><button class="opt" data-ok="1"><b>C</b><span>None</span></button><button class="opt" data-ok="0"><b>D</b><span>An error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Python gives back the special value None.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Predict all three lines.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> profit(revenue, costs):
+    <span class="tk-kw">return</span> revenue - costs
+
+a = profit(<span class="tk-num">9000</span>, <span class="tk-num">6500</span>)
+b = profit(<span class="tk-num">4000</span>, <span class="tk-num">5200</span>)
+<span class="tk-bi">print</span>(a)
+<span class="tk-bi">print</span>(b)
+<span class="tk-bi">print</span>(a + b)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">2500
+-1200
+1300</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Which calls use the default rate? Predict each result.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> price_with_vat(price, rate=<span class="tk-num">0.14</span>):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price * (<span class="tk-num">1</span> + rate), <span class="tk-num">2</span>)
+
+<span class="tk-bi">print</span>(price_with_vat(<span class="tk-num">200</span>))
+<span class="tk-bi">print</span>(price_with_vat(<span class="tk-num">200</span>, <span class="tk-num">0</span>))
+<span class="tk-bi">print</span>(price_with_vat(<span class="tk-num">50</span>, <span class="tk-num">0.05</span>))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Only the first call uses the default 0.14. The sneaky one is the middle line: with <code>rate</code> = 0 (an int), <code>1 + 0</code> is the int 1 and <code>200 * 1</code> is the int 200, so <code>round()</code> gives back <b>200</b>, not 200.0. With 0.14 or 0.05 a float is involved, so you get a decimal point.</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">228.0
+200
+52.5</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">Write a function <code>margin_percent(revenue, cost)</code> that <b>returns</b> the gross margin percentage rounded to 1 decimal (margin % = (revenue − cost) ÷ revenue × 100). Call it with (8000, 5000) and (12000, 9900).</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code><span class="tk-kw">def</span> margin_percent(revenue, cost):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>((revenue - cost) / revenue * <span class="tk-num">100</span>, <span class="tk-num">1</span>)
+
+<span class="tk-bi">print</span>(margin_percent(<span class="tk-num">8000</span>, <span class="tk-num">5000</span>))
+<span class="tk-bi">print</span>(margin_percent(<span class="tk-num">12000</span>, <span class="tk-num">9900</span>))</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">37.5
+17.5</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">This prints 125 and then crashes. Explain why, and fix it so the last line prints 250.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> add_fee(amount):
+    total = amount + <span class="tk-num">25</span>
+    <span class="tk-bi">print</span>(total)
+
+result = add_fee(<span class="tk-num">100</span>)
+<span class="tk-bi">print</span>(result * <span class="tk-num">2</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>The function <b>prints</b> instead of returning, so <code>result</code> is <b>None</b>. <code>None * 2</code> is a TypeError. Change <code>print(total)</code> to <code>return total</code>.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code><span class="tk-kw">def</span> add_fee(amount):
+    total = amount + <span class="tk-num">25</span>
+    <span class="tk-kw">return</span> total
+
+result = add_fee(<span class="tk-num">100</span>)
+<span class="tk-bi">print</span>(result * <span class="tk-num">2</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">250</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">A function inside a loop. Predict all three lines.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> label(amount):
+    <span class="tk-kw">if</span> amount &gt;= <span class="tk-num">5000</span>:
+        <span class="tk-kw">return</span> <span class="tk-str">&quot;Large&quot;</span>
+    <span class="tk-kw">return</span> <span class="tk-str">&quot;Small&quot;</span>
+
+<span class="tk-kw">for</span> a <span class="tk-kw">in</span> [<span class="tk-num">1200</span>, <span class="tk-num">5000</span>, <span class="tk-num">7300</span>]:
+    <span class="tk-bi">print</span>(a, label(a))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>For 5000 the first return runs, and the function stops there, so “Small” is never reached.</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">1200 Small
+5000 Large
+7300 Large</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">6</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Label every part of this line: <code>def bonus(salary, rate=0.1):</code></div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ul><li><code>def</code>: defines a function</li><li><code>bonus</code>: its name</li><li><code>salary</code>: a required parameter</li><li><code>rate=0.1</code>: a parameter with a default (used when the caller leaves it out)</li><li><code>:</code>: the indented body comes next</li></ul></div></div></details>
+</div>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-12.html">← Week 12</a><a class="pill" href="week-14.html">Week 14 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+</footer>
+<script src="study.js"></script>
+</body>
+</html>

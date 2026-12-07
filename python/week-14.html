@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 14: Libraries &amp; Charts with matplotlib | Python for Accountants</title>
+<meta name="description" content="Week 14 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-13.html">← Week 13</a><a class="pill" href="week-15.html">Week 15 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 14 · Python Lecture 10 · Slides 119–131</div>
+  <h1>Libraries &amp; Charts with matplotlib</h1>
+  <div class="sub">Use ready-made code, and turn numbers into charts for a report</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>A library is <b>ready-made code</b> you <code>import</code> instead of writing yourself. With <code>import matplotlib.pyplot as plt</code>: <b>line</b> = change over time, <b>bar</b> = compare categories, <b>pie</b> = parts of a whole.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>A library is ready-made code</h3><p class="analogy"><span>Think of it like</span>your calculator. You don't build a new one every time you add numbers; you pick it up and use it.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Library</th><th>What it does</th><th>Accounting use</th></tr></thead><tbody><tr><td>matplotlib</td><td>draws charts and graphs</td><td>revenue trends, expense breakdowns</td></tr><tr><td>pandas</td><td>works with tables of data</td><td>load a ledger from Excel, filter transactions</td></tr><tr><td>numpy</td><td>fast number crunching</td><td>calculations on large financial datasets</td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">2</span>Importing matplotlib</h3><ul><li>Install it <b>once</b> with <code>pip install matplotlib</code>. It's already included in Anaconda and Colab.</li><li>Import it at the <b>top</b> of your code.</li><li><code>plt</code> is a short nickname that saves typing.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt</code></pre></div></div></article><article class="card sec"><h3><span class="num">3</span>Your first line chart</h3><p>Two lists of the same length: the x-axis labels and the y values. <code>marker="o"</code> puts a dot on each point.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+
+months = [<span class="tk-str">&quot;Jan&quot;</span>, <span class="tk-str">&quot;Feb&quot;</span>, <span class="tk-str">&quot;Mar&quot;</span>, <span class="tk-str">&quot;Apr&quot;</span>, <span class="tk-str">&quot;May&quot;</span>]
+revenue = [<span class="tk-num">12000</span>, <span class="tk-num">15000</span>, <span class="tk-num">11000</span>, <span class="tk-num">18000</span>, <span class="tk-num">20000</span>]
+
+plt.plot(months, revenue, marker=<span class="tk-str">&quot;o&quot;</span>)
+plt.title(<span class="tk-str">&quot;Monthly Revenue&quot;</span>)
+plt.xlabel(<span class="tk-str">&quot;Month&quot;</span>)
+plt.ylabel(<span class="tk-str">&quot;Revenue (EGP)&quot;</span>)
+plt.show()</code></pre></div></div><div class="chart-box"><div class="code-lbl">What you will see</div><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Monthly Revenue"><text x="260.0" y="20" class="ct">Monthly Revenue</text><line x1="56" x2="504" y1="226.0" y2="226.0" class="grid"/><text x="50" y="230.0" class="ax" text-anchor="end">0</text><line x1="56" x2="504" y1="178.0" y2="178.0" class="grid"/><text x="50" y="182.0" class="ax" text-anchor="end">5,000</text><line x1="56" x2="504" y1="130.0" y2="130.0" class="grid"/><text x="50" y="134.0" class="ax" text-anchor="end">10,000</text><line x1="56" x2="504" y1="82.0" y2="82.0" class="grid"/><text x="50" y="86.0" class="ax" text-anchor="end">15,000</text><line x1="56" x2="504" y1="34.0" y2="34.0" class="grid"/><text x="50" y="38.0" class="ax" text-anchor="end">20,000</text><text x="56.0" y="248" class="ax" text-anchor="middle">Jan</text><text x="168.0" y="248" class="ax" text-anchor="middle">Feb</text><text x="280.0" y="248" class="ax" text-anchor="middle">Mar</text><text x="392.0" y="248" class="ax" text-anchor="middle">Apr</text><text x="504.0" y="248" class="ax" text-anchor="middle">May</text><polyline points="56.0,110.8 168.0,82.0 280.0,120.4 392.0,53.2 504.0,34.0" fill="none" stroke="#bf552d" stroke-width="2.5"/><circle cx="56.0" cy="110.8" r="4" fill="#bf552d"/><circle cx="168.0" cy="82.0" r="4" fill="#bf552d"/><circle cx="280.0" cy="120.4" r="4" fill="#bf552d"/><circle cx="392.0" cy="53.2" r="4" fill="#bf552d"/><circle cx="504.0" cy="34.0" r="4" fill="#bf552d"/></svg></div></article><article class="card sec"><h3><span class="num">4</span>Chart commands cheat sheet</h3><p>Call <code>savefig</code> <b>before</b> <code>show</code>. After show the figure is cleared, so you'd save a blank image.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td><code>plt.plot(x, y)</code></td><td>line chart: change over time</td></tr><tr><td><code>plt.bar(x, y)</code></td><td>bar chart: compare categories</td></tr><tr><td><code>plt.pie(values, labels=...)</code></td><td>pie chart: parts of a whole</td></tr><tr><td><code>plt.title()</code> / <code>xlabel()</code> / <code>ylabel()</code></td><td>title and axis labels</td></tr><tr><td><code>plt.legend()</code></td><td>show the series names (each needs <code>label=</code>)</td></tr><tr><td><code>plt.savefig("chart.png")</code></td><td>save the chart as an image file</td></tr><tr><td><code>plt.show()</code></td><td>display the chart</td></tr></tbody></table></div><p class="say"><span>Say it like this</span>“Line for time, bar for comparing, pie for slices of one whole.”</p></article><article class="card sec"><h3><span class="num">5</span>Bar chart: expenses by category</h3><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+
+categories = [<span class="tk-str">&quot;Rent&quot;</span>, <span class="tk-str">&quot;Salaries&quot;</span>, <span class="tk-str">&quot;Utilities&quot;</span>, <span class="tk-str">&quot;Marketing&quot;</span>]
+expenses = [<span class="tk-num">5000</span>, <span class="tk-num">12000</span>, <span class="tk-num">1500</span>, <span class="tk-num">3000</span>]
+
+plt.bar(categories, expenses, color=<span class="tk-str">&quot;steelblue&quot;</span>)
+plt.title(<span class="tk-str">&quot;Expenses by Category&quot;</span>)
+plt.ylabel(<span class="tk-str">&quot;Amount (EGP)&quot;</span>)
+plt.show()</code></pre></div></div><div class="chart-box"><div class="code-lbl">What you will see</div><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Expenses by Category"><text x="260.0" y="20" class="ct">Expenses by Category</text><line x1="56" x2="504" y1="226.0" y2="226.0" class="grid"/><text x="50" y="230.0" class="ax" text-anchor="end">0</text><line x1="56" x2="504" y1="178.0" y2="178.0" class="grid"/><text x="50" y="182.0" class="ax" text-anchor="end">3,750</text><line x1="56" x2="504" y1="130.0" y2="130.0" class="grid"/><text x="50" y="134.0" class="ax" text-anchor="end">7,500</text><line x1="56" x2="504" y1="82.0" y2="82.0" class="grid"/><text x="50" y="86.0" class="ax" text-anchor="end">11,250</text><line x1="56" x2="504" y1="34.0" y2="34.0" class="grid"/><text x="50" y="38.0" class="ax" text-anchor="end">15,000</text><rect x="78.4" y="162.0" width="67.2" height="64.0" fill="#2c6e8a" rx="3"/><text x="112.0" y="248" class="ax" text-anchor="middle">Rent</text><rect x="190.4" y="72.4" width="67.2" height="153.6" fill="#2c6e8a" rx="3"/><text x="224.0" y="248" class="ax" text-anchor="middle">Salaries</text><rect x="302.4" y="206.8" width="67.2" height="19.2" fill="#2c6e8a" rx="3"/><text x="336.0" y="248" class="ax" text-anchor="middle">Utilities</text><rect x="414.4" y="187.6" width="67.2" height="38.4" fill="#2c6e8a" rx="3"/><text x="448.0" y="248" class="ax" text-anchor="middle">Marketing</text></svg></div></article><article class="card sec"><h3><span class="num">6</span>Pie chart: budget breakdown</h3><p><code>autopct="%1.1f%%"</code> writes each slice's percentage with 1 decimal. Each slice is its value ÷ the total × 100, e.g. Salaries = 12,000 ÷ 21,500 = 55.8%.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+
+labels = [<span class="tk-str">&quot;Rent&quot;</span>, <span class="tk-str">&quot;Salaries&quot;</span>, <span class="tk-str">&quot;Utilities&quot;</span>, <span class="tk-str">&quot;Marketing&quot;</span>]
+sizes = [<span class="tk-num">5000</span>, <span class="tk-num">12000</span>, <span class="tk-num">1500</span>, <span class="tk-num">3000</span>]
+
+plt.pie(sizes, labels=labels, autopct=<span class="tk-str">&quot;%1.1f%%&quot;</span>)
+plt.title(<span class="tk-str">&quot;Budget Breakdown&quot;</span>)
+plt.show()</code></pre></div></div><div class="chart-box"><div class="code-lbl">What you will see</div><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Budget Breakdown"><text x="260.0" y="20" class="ct">Budget Breakdown</text><path d="M170,140 L170.0,40.0 A100,100 0 0 1 269.4,129.1 Z" fill="#bf552d" stroke="#fcf8ef" stroke-width="2"/><text x="211.4" y="97.8" class="pl" text-anchor="middle">23.3%</text><rect x="320" y="70" width="14" height="14" fill="#bf552d"/><text x="342" y="82" class="ax">Rent (5,000)</text><path d="M170,140 L269.4,129.1 A100,100 0 1 1 73.3,114.7 Z" fill="#2c6e8a" stroke="#fcf8ef" stroke-width="2"/><text x="165.5" y="205.8" class="pl" text-anchor="middle">55.8%</text><rect x="320" y="96" width="14" height="14" fill="#2c6e8a"/><text x="342" y="108" class="ax">Salaries (12,000)</text><path d="M170,140 L73.3,114.7 A100,100 0 0 1 93.1,76.0 Z" fill="#c08a2e" stroke="#fcf8ef" stroke-width="2"/><text x="114.9" y="115.7" class="pl" text-anchor="middle">7.0%</text><rect x="320" y="122" width="14" height="14" fill="#c08a2e"/><text x="342" y="134" class="ax">Utilities (1,500)</text><path d="M170,140 L93.1,76.0 A100,100 0 0 1 170.0,40.0 Z" fill="#3f7a52" stroke="#fcf8ef" stroke-width="2"/><text x="143.7" y="87.9" class="pl" text-anchor="middle">14.0%</text><rect x="320" y="148" width="14" height="14" fill="#3f7a52"/><text x="342" y="160" class="ax">Marketing (3,000)</text></svg></div></article><article class="card sec"><h3><span class="num">7</span>Worked example: revenue vs expenses report</h3><p>Two <code>plt.plot</code> calls draw two lines on the same chart. <code>label=</code> plus <code>plt.legend()</code> shows which line is which.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+
+months = [<span class="tk-str">&quot;Jan&quot;</span>, <span class="tk-str">&quot;Feb&quot;</span>, <span class="tk-str">&quot;Mar&quot;</span>, <span class="tk-str">&quot;Apr&quot;</span>, <span class="tk-str">&quot;May&quot;</span>]
+revenue = [<span class="tk-num">12000</span>, <span class="tk-num">15000</span>, <span class="tk-num">11000</span>, <span class="tk-num">18000</span>, <span class="tk-num">20000</span>]
+expenses = [<span class="tk-num">9000</span>, <span class="tk-num">10000</span>, <span class="tk-num">9500</span>, <span class="tk-num">13000</span>, <span class="tk-num">14000</span>]
+
+plt.plot(months, revenue, label=<span class="tk-str">&quot;Revenue&quot;</span>, marker=<span class="tk-str">&quot;o&quot;</span>)
+plt.plot(months, expenses, label=<span class="tk-str">&quot;Expenses&quot;</span>, marker=<span class="tk-str">&quot;o&quot;</span>)
+plt.title(<span class="tk-str">&quot;Revenue vs Expenses&quot;</span>)
+plt.legend()
+plt.savefig(<span class="tk-str">&quot;revenue_report.png&quot;</span>)
+plt.show()</code></pre></div></div><div class="chart-box"><div class="code-lbl">What you will see</div><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Revenue vs Expenses"><text x="260.0" y="20" class="ct">Revenue vs Expenses</text><line x1="56" x2="504" y1="226.0" y2="226.0" class="grid"/><text x="50" y="230.0" class="ax" text-anchor="end">0</text><line x1="56" x2="504" y1="178.0" y2="178.0" class="grid"/><text x="50" y="182.0" class="ax" text-anchor="end">5,000</text><line x1="56" x2="504" y1="130.0" y2="130.0" class="grid"/><text x="50" y="134.0" class="ax" text-anchor="end">10,000</text><line x1="56" x2="504" y1="82.0" y2="82.0" class="grid"/><text x="50" y="86.0" class="ax" text-anchor="end">15,000</text><line x1="56" x2="504" y1="34.0" y2="34.0" class="grid"/><text x="50" y="38.0" class="ax" text-anchor="end">20,000</text><text x="56.0" y="248" class="ax" text-anchor="middle">Jan</text><text x="168.0" y="248" class="ax" text-anchor="middle">Feb</text><text x="280.0" y="248" class="ax" text-anchor="middle">Mar</text><text x="392.0" y="248" class="ax" text-anchor="middle">Apr</text><text x="504.0" y="248" class="ax" text-anchor="middle">May</text><polyline points="56.0,110.8 168.0,82.0 280.0,120.4 392.0,53.2 504.0,34.0" fill="none" stroke="#bf552d" stroke-width="2.5"/><circle cx="56.0" cy="110.8" r="4" fill="#bf552d"/><circle cx="168.0" cy="82.0" r="4" fill="#bf552d"/><circle cx="280.0" cy="120.4" r="4" fill="#bf552d"/><circle cx="392.0" cy="53.2" r="4" fill="#bf552d"/><circle cx="504.0" cy="34.0" r="4" fill="#bf552d"/><rect x="66" y="32" width="12" height="12" fill="#bf552d"/><text x="83" y="42" class="ax">Revenue</text><polyline points="56.0,139.6 168.0,130.0 280.0,134.8 392.0,101.2 504.0,91.6" fill="none" stroke="#2c6e8a" stroke-width="2.5"/><circle cx="56.0" cy="139.6" r="4" fill="#2c6e8a"/><circle cx="168.0" cy="130.0" r="4" fill="#2c6e8a"/><circle cx="280.0" cy="134.8" r="4" fill="#2c6e8a"/><circle cx="392.0" cy="101.2" r="4" fill="#2c6e8a"/><circle cx="504.0" cy="91.6" r="4" fill="#2c6e8a"/><rect x="176" y="32" width="12" height="12" fill="#2c6e8a"/><text x="193" y="42" class="ax">Expenses</text></svg></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li>The import is <code>import matplotlib.pyplot as plt</code>, not just <code>import plt</code>.</li><li><code>plt.legend()</code> shows nothing unless each plot has a <code>label="..."</code>.</li><li>Commands need <code>()</code>: <code>plt.show</code> without brackets does nothing.</li><li>The x list and the y list must be the <b>same length</b>.</li><li><code>pip install</code> is typed once in a terminal, not inside every program.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 8 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">Which line imports matplotlib correctly?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>import plt</span></button><button class="opt" data-ok="1"><b>B</b><span>import matplotlib.pyplot as plt</span></button><button class="opt" data-ok="0"><b>C</b><span>from plt import chart</span></button><button class="opt" data-ok="0"><b>D</b><span>install matplotlib</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> We import the pyplot module and give it the nickname plt.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">Which chart best shows a revenue trend over 12 months?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Pie chart</span></button><button class="opt" data-ok="1"><b>B</b><span>Line chart</span></button><button class="opt" data-ok="0"><b>C</b><span>A single number</span></button><button class="opt" data-ok="0"><b>D</b><span>A text table</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Line charts show change over time.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What does <code>plt.savefig("report.png")</code> do?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Shows the chart on screen</span></button><button class="opt" data-ok="1"><b>B</b><span>Saves the chart as an image file</span></button><button class="opt" data-ok="0"><b>C</b><span>Deletes the chart</span></button><button class="opt" data-ok="0"><b>D</b><span>Prints the data</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> It writes the chart to a file you can paste into a report.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">Which chart best shows how a budget is split into parts?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Line chart</span></button><button class="opt" data-ok="1"><b>B</b><span>Pie chart</span></button><button class="opt" data-ok="0"><b>C</b><span>No chart</span></button><button class="opt" data-ok="0"><b>D</b><span>Scatter chart</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> A pie shows parts of one whole.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">You want to compare total sales of 4 branches. Which command?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>plt.pie(...)</span></button><button class="opt" data-ok="1"><b>B</b><span>plt.bar(...)</span></button><button class="opt" data-ok="0"><b>C</b><span>plt.plot(...)</span></button><button class="opt" data-ok="0"><b>D</b><span>plt.legend(...)</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Bars compare separate categories side by side.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">You drew two lines but <code>plt.legend()</code> shows an empty box. What's missing?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>plt.show()</span></button><button class="opt" data-ok="1"><b>B</b><span>label= in each plt.plot</span></button><button class="opt" data-ok="0"><b>C</b><span>marker="o"</span></button><button class="opt" data-ok="0"><b>D</b><span>import numpy</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The legend lists the labels you gave each series.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">Which command adds the text under the x-axis?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>plt.title()</span></button><button class="opt" data-ok="1"><b>B</b><span>plt.xlabel()</span></button><button class="opt" data-ok="0"><b>C</b><span>plt.ylabel()</span></button><button class="opt" data-ok="0"><b>D</b><span>plt.x()</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> xlabel is the horizontal axis; ylabel is the vertical one.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">Sizes are [5000, 12000, 1500, 3000]. What percentage does the pie show for 12000?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{12000 / sum([5000, 12000, 1500, 3000]) * 100:.1f}</span>%&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>12.0%</span></button><button class="opt" data-ok="1"><b>B</b><span>55.8%</span></button><button class="opt" data-ok="0"><b>C</b><span>40.0%</span></button><button class="opt" data-ok="0"><b>D</b><span>25.0%</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 12,000 ÷ 21,500 × 100 = 55.8%.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Pick the best chart for each and say why in a few words: (a) cash balance every month for a year, (b) share of costs by department, (c) sales of 5 products this quarter, (d) revenue and expenses over 6 months on one chart.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ul><li>(a) <b>line</b>: change over time</li><li>(b) <b>pie</b>: parts of one whole</li><li>(c) <b>bar</b>: comparing categories</li><li>(d) <b>two lines + legend</b>: two series over time</li></ul></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">On paper, write the code for a <b>bar chart</b> of branch profit: Cairo 42,000, Alex 31,000, Giza 27,500. Include a title and a y-axis label, and save it as <code>branches.png</code>.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+
+branches = [<span class="tk-str">&quot;Cairo&quot;</span>, <span class="tk-str">&quot;Alex&quot;</span>, <span class="tk-str">&quot;Giza&quot;</span>]
+profit = [<span class="tk-num">42000</span>, <span class="tk-num">31000</span>, <span class="tk-num">27500</span>]
+
+plt.bar(branches, profit)
+plt.title(<span class="tk-str">&quot;Profit by Branch&quot;</span>)
+plt.ylabel(<span class="tk-str">&quot;Profit (EGP)&quot;</span>)
+plt.savefig(<span class="tk-str">&quot;branches.png&quot;</span>)
+plt.show()</code></pre></div><div class="chart-box"><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Profit by Branch"><text x="260.0" y="20" class="ct">Profit by Branch</text><line x1="56" x2="504" y1="226.0" y2="226.0" class="grid"/><text x="50" y="230.0" class="ax" text-anchor="end">0</text><line x1="56" x2="504" y1="178.0" y2="178.0" class="grid"/><text x="50" y="182.0" class="ax" text-anchor="end">11,250</text><line x1="56" x2="504" y1="130.0" y2="130.0" class="grid"/><text x="50" y="134.0" class="ax" text-anchor="end">22,500</text><line x1="56" x2="504" y1="82.0" y2="82.0" class="grid"/><text x="50" y="86.0" class="ax" text-anchor="end">33,750</text><line x1="56" x2="504" y1="34.0" y2="34.0" class="grid"/><text x="50" y="38.0" class="ax" text-anchor="end">45,000</text><rect x="85.9" y="46.8" width="89.6" height="179.2" fill="#2c6e8a" rx="3"/><text x="130.7" y="248" class="ax" text-anchor="middle">Cairo</text><rect x="235.2" y="93.7" width="89.6" height="132.3" fill="#2c6e8a" rx="3"/><text x="280.0" y="248" class="ax" text-anchor="middle">Alex</text><rect x="384.5" y="108.7" width="89.6" height="117.3" fill="#2c6e8a" rx="3"/><text x="429.3" y="248" class="ax" text-anchor="middle">Giza</text></svg></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-calc">Work it out</span></div>
+  <div class="p-text"><b>Sketch by hand</b> the chart this code draws. Mark the months on the x-axis and roughly where each point sits.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+months = [<span class="tk-str">&quot;Jan&quot;</span>, <span class="tk-str">&quot;Feb&quot;</span>, <span class="tk-str">&quot;Mar&quot;</span>, <span class="tk-str">&quot;Apr&quot;</span>]
+cash = [<span class="tk-num">5000</span>, <span class="tk-num">3000</span>, <span class="tk-num">6500</span>, <span class="tk-num">6000</span>]
+plt.plot(months, cash, marker=<span class="tk-str">&quot;o&quot;</span>)
+plt.title(<span class="tk-str">&quot;Cash Balance&quot;</span>)
+plt.show()</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>A dip in February, a jump in March, then slightly down in April.</p></div><div class="chart-box"><svg viewBox="0 0 520 260" class="chart" role="img" aria-label="Cash Balance"><text x="260.0" y="20" class="ct">Cash Balance</text><line x1="56" x2="504" y1="226.0" y2="226.0" class="grid"/><text x="50" y="230.0" class="ax" text-anchor="end">0</text><line x1="56" x2="504" y1="178.0" y2="178.0" class="grid"/><text x="50" y="182.0" class="ax" text-anchor="end">2,500</text><line x1="56" x2="504" y1="130.0" y2="130.0" class="grid"/><text x="50" y="134.0" class="ax" text-anchor="end">5,000</text><line x1="56" x2="504" y1="82.0" y2="82.0" class="grid"/><text x="50" y="86.0" class="ax" text-anchor="end">7,500</text><line x1="56" x2="504" y1="34.0" y2="34.0" class="grid"/><text x="50" y="38.0" class="ax" text-anchor="end">10,000</text><text x="56.0" y="248" class="ax" text-anchor="middle">Jan</text><text x="205.3" y="248" class="ax" text-anchor="middle">Feb</text><text x="354.7" y="248" class="ax" text-anchor="middle">Mar</text><text x="504.0" y="248" class="ax" text-anchor="middle">Apr</text><polyline points="56.0,130.0 205.3,168.4 354.7,101.2 504.0,110.8" fill="none" stroke="#bf552d" stroke-width="2.5"/><circle cx="56.0" cy="130.0" r="4" fill="#bf552d"/><circle cx="205.3" cy="168.4" r="4" fill="#bf552d"/><circle cx="354.7" cy="101.2" r="4" fill="#bf552d"/><circle cx="504.0" cy="110.8" r="4" fill="#bf552d"/></svg></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">Find the two problems. Each one alone stops the chart from working properly.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">import</span> matplotlib.pyplot <span class="tk-kw">as</span> plt
+plt.plot(months, revenue, label=<span class="tk-str">&quot;Revenue&quot;</span>)
+plt.title(<span class="tk-str">&quot;Revenue&quot;</span>)
+plt.legend
+plt.show()</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ol><li><code>months</code> and <code>revenue</code> are never created, which gives a <b>NameError</b>. Define both lists first.</li><li><code>plt.legend</code> has no <code>()</code>, so it never runs and the legend doesn't appear.</li></ol></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-calc">Work it out</span></div>
+  <div class="p-text">By hand, work out the percentage the pie chart shows for each slice of the budget: Rent 5,000 · Salaries 12,000 · Utilities 1,500 · Marketing 3,000.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Slice</th><th>Working</th><th>Pie shows</th></tr></thead><tbody><tr><td>Rent</td><td>5,000 ÷ 21,500</td><td>23.3%</td></tr><tr><td>Salaries</td><td>12,000 ÷ 21,500</td><td>55.8%</td></tr><tr><td>Utilities</td><td>1,500 ÷ 21,500</td><td>7.0%</td></tr><tr><td>Marketing</td><td>3,000 ÷ 21,500</td><td>14.0%</td></tr></tbody></table></div></div></details>
+</div>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-13.html">← Week 13</a><a class="pill" href="week-15.html">Week 15 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+</footer>
+<script src="study.js"></script>
+</body>
+</html>

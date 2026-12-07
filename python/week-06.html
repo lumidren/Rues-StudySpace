@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 6: Variables &amp; Data Types | Python for Accountants</title>
+<meta name="description" content="Week 6 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-05.html">← Week 5</a><a class="pill" href="week-07.html">Week 7 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 6 · Python Lecture 2 · Slides 18–30</div>
+  <h1>Variables &amp; Data Types</h1>
+  <div class="sub">Storing values under names, and the four kinds of value</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>A variable is a <b>labelled box</b>. <code>=</code> means <b>put the right side into the box on the left</b>; it doesn't mean equals. Every value has a type: <b>int</b> (whole number), <b>float</b> (decimal), <b>str</b> (text) or <b>bool</b> (True/False).</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>A variable is a labelled box</h3><p class="analogy"><span>Think of it like</span>a ledger account. It has a name (<i>Cash</i>) and holds a balance you can look up any time.</p><ul><li><code>revenue = 50000</code>: the name goes on the left, the value on the right.</li><li>After that, write <code>revenue</code> instead of retyping 50000.</li><li>Change the number in one place and everything that uses it updates.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>revenue = <span class="tk-num">50000</span>
+expenses = <span class="tk-num">32000</span>
+<span class="tk-bi">print</span>(revenue)
+<span class="tk-bi">print</span>(expenses)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">50000
+32000</pre></div></div></article><article class="card sec"><h3><span class="num">2</span>The four basic data types</h3><p>Python decides the type from how you write the value.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>Meaning</th><th>Accounting example</th><th>How to spot it</th></tr></thead><tbody><tr><td><code>int</code></td><td>Whole number</td><td><code>units_sold = 120</code></td><td>no decimal point</td></tr><tr><td><code>float</code></td><td>Number with decimals</td><td><code>unit_price = 45.75</code></td><td>has a decimal point (even <code>12.0</code>)</td></tr><tr><td><code>str</code></td><td>Text</td><td><code>customer = "Nile Foods"</code></td><td>inside quotes (even <code>"500"</code>)</td></tr><tr><td><code>bool</code></td><td>True or False</td><td><code>is_paid = True</code></td><td>capital T / capital F, no quotes</td></tr></tbody></table></div><p class="say"><span>Say it like this</span>“Point, quotes, or True/False. Those three clues tell you the type.”</p></article><article class="card sec"><h3><span class="num">3</span>Checking and converting types</h3><ul><li><code>type(x)</code> tells you what kind of value <code>x</code> holds.</li><li><code>int()</code>, <code>float()</code> and <code>str()</code> convert a value.</li><li><b>Careful:</b> <code>int(888.89)</code> gives <b>888</b>. It <b>chops off</b> the decimals and does <b>not</b> round.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>price = <span class="tk-num">888.89</span>
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(price))
+<span class="tk-bi">print</span>(<span class="tk-bi">int</span>(price))
+<span class="tk-bi">print</span>(<span class="tk-bi">float</span>(<span class="tk-num">7</span>))
+units = <span class="tk-num">120</span>
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(units))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">&lt;class &#x27;float&#x27;&gt;
+888
+7.0
+&lt;class &#x27;int&#x27;&gt;</pre></div></div></article><article class="card sec"><h3><span class="num">4</span>Naming rules</h3><p>Names may use letters, digits and <code>_</code>, but can't <b>start</b> with a digit. No spaces, no dashes, and no Python keywords like <code>class</code>, <code>if</code> or <code>for</code>. <b>Case matters</b>: <code>Revenue</code> and <code>revenue</code> are two different boxes.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Allowed ✓</th><th>Not allowed ✗</th><th>Why not</th></tr></thead><tbody><tr><td><code>net_income</code></td><td><code>net income</code></td><td>space</td></tr><tr><td><code>total_sales_2025</code></td><td><code>2025_sales</code></td><td>starts with a digit</td></tr><tr><td><code>_tax_rate</code></td><td><code>net-income</code></td><td>dash means minus</td></tr><tr><td><code>unitPrice</code></td><td><code>class</code></td><td>reserved word</td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">5</span>Changing a variable's value</h3><p class="analogy"><span>Think of it like</span>posting to the cash account. Each transaction updates the same balance.</p><p><code>cash = cash + 500</code> looks impossible in maths. In Python it means: <b>work out the right side first</b> (old cash + 500), <b>then store</b> the answer back in <code>cash</code>.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>cash = <span class="tk-num">1000</span>
+cash = cash + <span class="tk-num">500</span>   <span class="tk-com"># receive 500</span>
+cash = cash - <span class="tk-num">200</span>   <span class="tk-com"># pay 200</span>
+<span class="tk-bi">print</span>(cash)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1300</pre></div></div></article><article class="card sec"><h3><span class="num">6</span>Common error: using a variable too early</h3><p>Python reads <b>top to bottom</b>. If a line uses <code>units</code> before the line that creates it, you get a <b>NameError</b>. The fix is to create the variable first.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>total_cost = <span class="tk-num">5</span> * units
+units = <span class="tk-num">1000</span></code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">NameError: name &#x27;units&#x27; is not defined</pre></div></div></article><article class="card sec"><h3><span class="num">7</span>Worked example: a mini income statement</h3><p>Nile Foods: sales 85,000 EGP, cost of goods sold 51,000, operating expenses 19,500. Work out the gross profit and net income.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>company = <span class="tk-str">&quot;Nile Foods&quot;</span>
+sales = <span class="tk-num">85000</span>
+cogs = <span class="tk-num">51000</span>
+op_expenses = <span class="tk-num">19500</span>
+
+gross_profit = sales - cogs
+net_income = gross_profit - op_expenses
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Company:&quot;</span>, company)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Gross profit:&quot;</span>, gross_profit)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Net income:&quot;</span>, net_income)</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Company: Nile Foods
+Gross profit: 34000
+Net income: 14500</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li><code>=</code> stores a value. It doesn't compare (comparing is <code>==</code>, in Week 10).</li><li><code>int(9.99)</code> is <b>9</b>, not 10. Use <code>round()</code> if you want rounding.</li><li><code>"500"</code> is a <b>str</b> because it's in quotes, even though it looks like a number.</li><li><code>true</code> in lowercase is not a bool. It must be <code>True</code>.</li><li><code>Revenue</code> and <code>revenue</code> are different variables, so a capital letter typo gives a NameError.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 9 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">Which is a valid variable name?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>2nd_quarter</span></button><button class="opt" data-ok="0"><b>B</b><span>net income</span></button><button class="opt" data-ok="1"><b>C</b><span>net_income</span></button><button class="opt" data-ok="0"><b>D</b><span>net-income</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Names can't start with a digit or contain spaces or dashes.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">What type is <code>45.5</code>?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>int</span></button><button class="opt" data-ok="1"><b>B</b><span>float</span></button><button class="opt" data-ok="0"><b>C</b><span>str</span></button><button class="opt" data-ok="0"><b>D</b><span>bool</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> A number with a decimal point is a float.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>x = <span class="tk-num">10</span>
+x = x + <span class="tk-num">5</span>
+<span class="tk-bi">print</span>(x)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>10</span></button><button class="opt" data-ok="0"><b>B</b><span>5</span></button><button class="opt" data-ok="1"><b>C</b><span>15</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The right side, 10 + 5 = 15, is worked out first and then stored back in x.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">int</span>(<span class="tk-num">9.99</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>10</span></button><button class="opt" data-ok="1"><b>B</b><span>9</span></button><button class="opt" data-ok="0"><b>C</b><span>9.99</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> <code>int()</code> cuts off the decimals. It does not round.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What type is <code>is_paid = True</code>?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>str</span></button><button class="opt" data-ok="0"><b>B</b><span>int</span></button><button class="opt" data-ok="1"><b>C</b><span>bool</span></button><button class="opt" data-ok="0"><b>D</b><span>float</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> True and False (capitalised, no quotes) are booleans.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text"><code>amount = "500"</code>. What type is <code>amount</code>?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>int</span></button><button class="opt" data-ok="0"><b>B</b><span>float</span></button><button class="opt" data-ok="1"><b>C</b><span>str</span></button><button class="opt" data-ok="0"><b>D</b><span>bool</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Quotes make it text, even though the characters are digits.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>cash = <span class="tk-num">2000</span>
+cash = cash - <span class="tk-num">750</span>
+cash = cash + <span class="tk-num">300</span>
+<span class="tk-bi">print</span>(cash)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>2000</span></button><button class="opt" data-ok="1"><b>B</b><span>1550</span></button><button class="opt" data-ok="0"><b>C</b><span>950</span></button><button class="opt" data-ok="0"><b>D</b><span>2300</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 2000 − 750 = 1250, then 1250 + 300 = 1550.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">What happens?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>Revenue = <span class="tk-num">100</span>
+<span class="tk-bi">print</span>(revenue)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>100</span></button><button class="opt" data-ok="0"><b>B</b><span>revenue</span></button><button class="opt" data-ok="1"><b>C</b><span>NameError</span></button><button class="opt" data-ok="0"><b>D</b><span>0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Case matters. <code>revenue</code> (small r) was never created.</div>
+</div><div class="q card" data-q="9">
+  <div class="q-head"><span class="qn">Q9</span><div class="q-text">Which value is a float?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>12</span></button><button class="opt" data-ok="0"><b>B</b><span>&quot;12.0&quot;</span></button><button class="opt" data-ok="1"><b>C</b><span>12.0</span></button><button class="opt" data-ok="0"><b>D</b><span>True</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> <code>12.0</code> has a decimal point and no quotes. <code>"12.0"</code> is text.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-trace">Trace it by hand</span></div>
+  <div class="p-text">Fill in a table showing the value of each variable <b>after every line</b>, then write the output.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>stock = <span class="tk-num">50</span>
+stock = stock + <span class="tk-num">20</span>
+stock = stock - <span class="tk-num">35</span>
+sold = <span class="tk-num">50</span> - stock
+<span class="tk-bi">print</span>(stock, sold)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>After line</th><th>stock</th><th>sold</th></tr></thead><tbody><tr><td>1</td><td>50</td><td>–</td></tr><tr><td>2</td><td>70</td><td>–</td></tr><tr><td>3</td><td>35</td><td>–</td></tr><tr><td>4</td><td>35</td><td>15</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">35 15</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Write the four lines this prints.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>a = <span class="tk-num">250</span>
+b = <span class="tk-num">250.0</span>
+c = <span class="tk-str">&quot;250&quot;</span>
+d = <span class="tk-kw">False</span>
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(a))
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(b))
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(c))
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(d))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Valid or not? For each name, write ✓ or ✗ and the reason: <code>total sales</code>, <code>vat_2026</code>, <code>2026_vat</code>, <code>Net-Profit</code>, <code>_rate</code>, <code>for</code>.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Name</th><th>Valid?</th><th>Reason</th></tr></thead><tbody><tr><td><code>total sales</code></td><td>✗</td><td>has a space</td></tr><tr><td><code>vat_2026</code></td><td>✓</td><td>letters, _ and digits, not starting with a digit</td></tr><tr><td><code>2026_vat</code></td><td>✗</td><td>starts with a digit</td></tr><tr><td><code>Net-Profit</code></td><td>✗</td><td>the dash is read as minus</td></tr><tr><td><code>_rate</code></td><td>✓</td><td>may start with _</td></tr><tr><td><code>for</code></td><td>✗</td><td>reserved Python word</td></tr></tbody></table></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">Petty cash starts at 2,000 EGP. Spend 150 on a taxi and 320.5 on stationery, then top it up with 500. Write the code that updates <b>one variable</b> step by step and prints the closing balance and its type.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>The type becomes <b>float</b> as soon as a decimal value (320.5) is involved.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>petty_cash = <span class="tk-num">2000</span>
+petty_cash = petty_cash - <span class="tk-num">150</span>      <span class="tk-com"># taxi</span>
+petty_cash = petty_cash - <span class="tk-num">320.5</span>    <span class="tk-com"># stationery</span>
+petty_cash = petty_cash + <span class="tk-num">500</span>      <span class="tk-com"># top-up</span>
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Closing petty cash:&quot;</span>, petty_cash)
+<span class="tk-bi">print</span>(<span class="tk-bi">type</span>(petty_cash))</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Closing petty cash: 2029.5
+&lt;class &#x27;float&#x27;&gt;</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">This crashes. Name the error and rewrite the program so it works.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-bi">print</span>(profit)
+sales = <span class="tk-num">9000</span>
+costs = <span class="tk-num">6500</span>
+profit = sales - costs</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p><b>NameError</b>: <code>profit</code> is used before it exists. Python reads top to bottom, so move the print to the end.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>sales = <span class="tk-num">9000</span>
+costs = <span class="tk-num">6500</span>
+profit = sales - costs
+<span class="tk-bi">print</span>(profit)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">2500</pre></div></div></details>
+</div>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-05.html">← Week 5</a><a class="pill" href="week-07.html">Week 7 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+</footer>
+<script src="study.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 8: Working with Text (Strings) | Python for Accountants</title>
+<meta name="description" content="Week 8 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-07.html">← Week 7</a><a class="pill" href="week-09.html">Week 9 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 8 · Python Lecture 4 · Slides 45–56</div>
+  <h1>Working with Text (Strings)</h1>
+  <div class="sub">Joining, cutting and cleaning text, and printing money that looks professional</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>A string is a row of characters, and <b>counting starts at 0</b>. <code>text[a:b]</code> takes from a up to, <b>but not including</b>, b. For money, use an <b>f-string</b>: <code>f"{total:,.2f}"</code> gives <b>63,270.50</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>Joining and repeating text</h3><ul><li><code>+</code> glues strings together. Add the space <code>" "</code> yourself.</li><li><code>*</code> repeats a string, which is handy for drawing lines.</li><li><code>len()</code> counts the characters.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>first = <span class="tk-str">&quot;Sara&quot;</span>
+last = <span class="tk-str">&quot;Ahmed&quot;</span>
+<span class="tk-bi">print</span>(first + <span class="tk-str">&quot; &quot;</span> + last)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;-&quot;</span> * <span class="tk-num">30</span>)
+<span class="tk-bi">print</span>(<span class="tk-bi">len</span>(<span class="tk-str">&quot;Accounting&quot;</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Sara Ahmed
+------------------------------
+10</pre></div></div></article><article class="card sec"><h3><span class="num">2</span>Indexing: picking one character</h3><p class="analogy"><span>Think of it like</span>seat numbers that start at 0. The first seat is 0, and the last seat is also called −1.</p><p>Every character has a position number. Negative numbers count backwards from the end.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Character</th><th>I</th><th>N</th><th>V</th><th>2</th><th>0</th><th>2</th><th>6</th></tr></thead><tbody><tr><td>index</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>negative</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table></div><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>code = <span class="tk-str">&quot;INV2026&quot;</span>
+<span class="tk-bi">print</span>(code[<span class="tk-num">0</span>])
+<span class="tk-bi">print</span>(code[<span class="tk-num">3</span>])
+<span class="tk-bi">print</span>(code[-<span class="tk-num">1</span>])</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">I
+2
+6</pre></div></div></article><article class="card sec"><h3><span class="num">3</span>Slicing: taking a part</h3><ul><li><code>text[start:end]</code> goes from <code>start</code> up to, <b>but not including</b>, <code>end</code>.</li><li>Leave <code>start</code> empty to begin at the start, or leave <code>end</code> empty to go to the end.</li><li>A quick check: <code>end − start</code> = how many characters you get.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>account = <span class="tk-str">&quot;ACC-2026-015&quot;</span>
+<span class="tk-bi">print</span>(account[<span class="tk-num">0</span>:<span class="tk-num">3</span>])
+<span class="tk-bi">print</span>(account[<span class="tk-num">4</span>:<span class="tk-num">8</span>])
+<span class="tk-bi">print</span>(account[-<span class="tk-num">3</span>:])</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">ACC
+2026
+015</pre></div></div><p class="say"><span>Say it like this</span>“The slice stops just before the end number. Four to eight gives four characters.”</p></article><article class="card sec"><h3><span class="num">4</span>Handy string methods</h3><p>A method goes after a dot and always needs <code>()</code>. You can <b>chain</b> them, and they run left to right.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Method</th><th>What it does</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>.upper()</code></td><td>ALL CAPITALS</td><td><code>"cash".upper()</code></td><td>CASH</td></tr><tr><td><code>.lower()</code></td><td>all small letters</td><td><code>"CASH".lower()</code></td><td>cash</td></tr><tr><td><code>.title()</code></td><td>Capitalise Each Word</td><td><code>"nile foods".title()</code></td><td>Nile Foods</td></tr><tr><td><code>.strip()</code></td><td>remove spaces at both ends</td><td><code>"  ali  ".strip()</code></td><td>ali</td></tr><tr><td><code>.replace(a, b)</code></td><td>replace a with b</td><td><code>"2025".replace("5", "6")</code></td><td>2026</td></tr><tr><td><code>.count(x)</code></td><td>how many times x appears</td><td><code>"A,B,A".count("A")</code></td><td>2</td></tr></tbody></table></div><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>messy = <span class="tk-str">&quot;  nile foods co.  &quot;</span>
+<span class="tk-bi">print</span>(messy.strip().title())
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;cash&quot;</span>.upper())</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Nile Foods Co.
+CASH</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>f-strings: clean, professional output</h3><p>Put <code>f</code> before the opening quote and variables inside <code>{ }</code>. After a colon you can add a format:</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Format</th><th>Means</th><th>63270.5 becomes</th></tr></thead><tbody><tr><td><code>{x:.2f}</code></td><td>exactly 2 decimals</td><td>63270.50</td></tr><tr><td><code>{x:,}</code></td><td>thousands comma</td><td>63,270.5</td></tr><tr><td><code>{x:,.2f}</code></td><td>comma and 2 decimals (money)</td><td>63,270.50</td></tr><tr><td><code>{x:,.0f}</code></td><td>comma, no decimals</td><td>63,270</td></tr></tbody></table></div><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>customer = <span class="tk-str">&quot;Nile Foods&quot;</span>
+total = <span class="tk-num">63270.5</span>
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Customer: <span class="ph">{customer}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Total: <span class="ph">{total:,.2f}</span> EGP&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Customer: Nile Foods
+Total: 63,270.50 EGP</pre></div></div><p class="say"><span>Say it like this</span>“The f stands for format. Curly brackets mean put the value here, and :,.2f makes it look like money.”</p></article><article class="card sec"><h3><span class="num">6</span>Worked example: an invoice summary</h3><p>The customer name was typed messily. Clean it up, take the year out of the invoice number, and print a neat summary.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>customer = <span class="tk-str">&quot;  nile foods co.  &quot;</span>
+invoice_no = <span class="tk-str">&quot;INV-2026-0457&quot;</span>
+amount = <span class="tk-num">18500</span>
+vat = amount * <span class="tk-num">0.14</span>
+
+name = customer.strip().title()
+year = invoice_no[<span class="tk-num">4</span>:<span class="tk-num">8</span>]
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;=&quot;</span> * <span class="tk-num">30</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Customer: <span class="ph">{name}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Invoice year: <span class="ph">{year}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Amount: <span class="ph">{amount:,.2f}</span> EGP&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;VAT 14%: <span class="ph">{vat:,.2f}</span> EGP&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Total: <span class="ph">{amount + vat:,.2f}</span> EGP&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;=&quot;</span> * <span class="tk-num">30</span>)</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">==============================
+Customer: Nile Foods Co.
+Invoice year: 2026
+Amount: 18,500.00 EGP
+VAT 14%: 2,590.00 EGP
+Total: 21,090.00 EGP
+==============================</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li>Index 0 is the <b>first</b> character, so <code>name[1]</code> is the second.</li><li>The slice end isn't included: <code>"ACC-2026"[0:3]</code> is <b>ACC</b>, not ACC-.</li><li><code>"Total: " + 500</code> is a <b>TypeError</b> because you can't glue text and a number with +. Use an f-string or <code>str(500)</code>.</li><li>Without the <code>()</code>, <code>.upper</code> doesn't run.</li><li>Without the <code>f</code> before the quotes, <code>{total}</code> is printed literally, curly brackets and all.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 9 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>name = <span class="tk-str">&quot;Ledger&quot;</span>
+<span class="tk-bi">print</span>(name[<span class="tk-num">0</span>])</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>L</span></button><button class="opt" data-ok="0"><b>B</b><span>e</span></button><button class="opt" data-ok="0"><b>C</b><span>Ledger</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Indexing starts at 0, so [0] is the first character.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">len</span>(<span class="tk-str">&quot;Cash&quot;</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>3</span></button><button class="opt" data-ok="1"><b>B</b><span>4</span></button><button class="opt" data-ok="0"><b>C</b><span>5</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> C-a-s-h has 4 characters.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{1234.5:,.2f}</span>&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1234.5</span></button><button class="opt" data-ok="0"><b>B</b><span>1,234.5</span></button><button class="opt" data-ok="1"><b>C</b><span>1,234.50</span></button><button class="opt" data-ok="0"><b>D</b><span>1234.50</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> <code>,</code> adds the comma and <code>.2f</code> shows exactly 2 decimals.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>code = <span class="tk-str">&quot;INV-2026&quot;</span>
+<span class="tk-bi">print</span>(code[-<span class="tk-num">1</span>])</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>I</span></button><button class="opt" data-ok="1"><b>B</b><span>6</span></button><button class="opt" data-ok="0"><b>C</b><span>2026</span></button><button class="opt" data-ok="0"><b>D</b><span>-</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> −1 is always the last character.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">&quot;ACC-2026-015&quot;</span>[<span class="tk-num">4</span>:<span class="tk-num">8</span>])</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>-2026</span></button><button class="opt" data-ok="1"><b>B</b><span>2026</span></button><button class="opt" data-ok="0"><b>C</b><span>2026-</span></button><button class="opt" data-ok="0"><b>D</b><span>ACC-</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Positions 4, 5, 6 and 7 (8 isn't included). That's 8 − 4 = 4 characters.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">&quot;ab&quot;</span> * <span class="tk-num">3</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>ab3</span></button><button class="opt" data-ok="1"><b>B</b><span>ababab</span></button><button class="opt" data-ok="0"><b>C</b><span>ab ab ab</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> * repeats the string 3 times with nothing in between.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">&quot;  cash  &quot;</span>.strip().upper())</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>  CASH  </span></button><button class="opt" data-ok="1"><b>B</b><span>CASH</span></button><button class="opt" data-ok="0"><b>C</b><span>cash</span></button><button class="opt" data-ok="0"><b>D</b><span>Cash</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> strip removes the spaces, then upper capitalises. Methods run left to right.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">What happens?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">&quot;Total: &quot;</span> + <span class="tk-num">500</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Total: 500</span></button><button class="opt" data-ok="0"><b>B</b><span>Total:500</span></button><button class="opt" data-ok="1"><b>C</b><span>TypeError</span></button><button class="opt" data-ok="0"><b>D</b><span>NameError</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> + can't join text and a number. Use <code>f"Total: {500}"</code> instead.</div>
+</div><div class="q card" data-q="9">
+  <div class="q-head"><span class="qn">Q9</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-str">&quot;nile foods&quot;</span>.title())</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>NILE FOODS</span></button><button class="opt" data-ok="0"><b>B</b><span>Nile foods</span></button><button class="opt" data-ok="1"><b>C</b><span>Nile Foods</span></button><button class="opt" data-ok="0"><b>D</b><span>nile Foods</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> .title() capitalises the first letter of every word.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">First write the index numbers (positive and negative) under each letter of <code>PAYROLL</code>. Then predict the output.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>s = <span class="tk-str">&quot;PAYROLL&quot;</span>
+<span class="tk-bi">print</span>(s[<span class="tk-num">0</span>])
+<span class="tk-bi">print</span>(s[<span class="tk-num">3</span>])
+<span class="tk-bi">print</span>(s[-<span class="tk-num">1</span>])
+<span class="tk-bi">print</span>(s[<span class="tk-num">2</span>:<span class="tk-num">5</span>])
+<span class="tk-bi">print</span>(s[:<span class="tk-num">3</span>])
+<span class="tk-bi">print</span>(s[-<span class="tk-num">4</span>:])</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th></th><th>P</th><th>A</th><th>Y</th><th>R</th><th>O</th><th>L</th><th>L</th></tr></thead><tbody><tr><td>index</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>negative</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">P
+R
+L
+YRO
+PAY
+ROLL</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Predict each line. Methods run left to right.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>name = <span class="tk-str">&quot;  ahmed ALI  &quot;</span>
+<span class="tk-bi">print</span>(name.strip())
+<span class="tk-bi">print</span>(name.strip().title())
+<span class="tk-bi">print</span>(name.strip().lower().count(<span class="tk-str">&quot;a&quot;</span>))
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;2025-Q4&quot;</span>.replace(<span class="tk-str">&quot;2025&quot;</span>, <span class="tk-str">&quot;2026&quot;</span>))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Line 3: after <code>.lower()</code> it's <i>ahmed ali</i>, which has two a's.</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">ahmed ALI
+Ahmed Ali
+2
+2026-Q4</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Write each formatted number exactly as Python prints it.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>amount = <span class="tk-num">98765.4321</span>
+units = <span class="tk-num">1500</span>
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{amount:.2f}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{amount:,.2f}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{amount:,.0f}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{units:,}</span> units&quot;</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">98765.43
+98,765.43
+98,765
+1,500 units</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">Given <code>item = "printer ink"</code>, <code>qty = 3</code> and <code>price = 425.5</code>, write code that prints the following. Use <code>*</code> for the lines, <code>.title()</code> for the name and an f-string for the money.<pre class='target'>*************************
+Printer Ink x3 = 1,276.50 EGP
+*************************</pre></div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code>item = <span class="tk-str">&quot;printer ink&quot;</span>
+qty = <span class="tk-num">3</span>
+price = <span class="tk-num">425.5</span>
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;*&quot;</span> * <span class="tk-num">25</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{item.title()}</span> x<span class="ph">{qty}</span> = <span class="ph">{qty * price:,.2f}</span> EGP&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;*&quot;</span> * <span class="tk-num">25</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">*************************
+Printer Ink x3 = 1,276.50 EGP
+*************************</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">This line crashes. Name the error and give <b>two</b> different fixes.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>total = <span class="tk-num">1500</span>
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Total: &quot;</span> + total + <span class="tk-str">&quot; EGP&quot;</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p><b>TypeError</b>: + can't join a string and an int. Fix 1 is an f-string. Fix 2 is converting with <code>str()</code>.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>total = <span class="tk-num">1500</span>
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Total: <span class="ph">{total}</span> EGP&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Total: &quot;</span> + <span class="tk-bi">str</span>(total) + <span class="tk-str">&quot; EGP&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Total: 1500 EGP
+Total: 1500 EGP</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">6</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">With <code>code = "TAX2026"</code>, what's the difference between <code>code[3]</code> and <code>code[0:3]</code>?</div>
+  
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p><code>code[3]</code> is <b>one</b> character, the one at position 3: <b>2</b>. <code>code[0:3]</code> is a <b>slice</b> of positions 0, 1 and 2: <b>TAX</b>.</p></div></div></details>
+</div>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-07.html">← Week 7</a><a class="pill" href="week-09.html">Week 9 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+</footer>
+<script src="study.js"></script>
+</body>
+</html>

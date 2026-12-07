@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 11: Multiple Conditions: elif &amp; Nested if | Python for Accountants</title>
+<meta name="description" content="Week 11 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-10.html">← Week 10</a><a class="pill" href="week-12.html">Week 12 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 11 · Python Lecture 7 · Slides 81–92</div>
+  <h1>Multiple Conditions: elif &amp; Nested if</h1>
+  <div class="sub">More than two choices, why order matters, and progressive tax</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>Python checks an <code>if / elif / else</code> chain <b>top to bottom</b> and runs <b>only the first true block</b>, then skips the rest. That's why the order matters: <b>check the biggest threshold first</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>elif: more than two choices</h3><p class="analogy"><span>Think of it like</span>a set of sorting trays. The paper drops into the <b>first</b> tray it fits and stops there.</p><ul><li><code>elif</code> means “else if”. It has its own condition.</li><li>Python checks from top to bottom.</li><li>Only the <b>first</b> true block runs.</li><li><code>else</code> catches everything left over and has no condition.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>amount = <span class="tk-num">4500</span>
+
+<span class="tk-kw">if</span> amount &gt; <span class="tk-num">10000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Major expense&quot;</span>)
+<span class="tk-kw">elif</span> amount &gt; <span class="tk-num">1000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Moderate expense&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Minor expense&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Moderate expense</pre></div></div></article><article class="card sec"><h3><span class="num">2</span>Order matters!</h3><p>If the <b>lowest</b> threshold comes first, it catches everything. Here a 95 gets a C, and the A line can never run:</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>grade = <span class="tk-num">95</span>
+<span class="tk-com"># Wrong: the first check catches everything</span>
+<span class="tk-kw">if</span> grade &gt;= <span class="tk-num">70</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;C&quot;</span>)
+<span class="tk-kw">elif</span> grade &gt;= <span class="tk-num">90</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;A&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">C</pre></div></div><p class="say"><span>Say it like this</span>“Check the highest first. Otherwise the low bar catches everyone.”</p></article><article class="card sec"><h3><span class="num">3</span>Worked example: a grading scale</h3><p>90+ A · 80+ B · 70+ C · 60+ D · below 60 F. We don't need <code>grade &lt; 90</code> in the B line: if we reach it, the A check has already failed.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>grade = <span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-str">&quot;Enter grade: &quot;</span>))
+
+<span class="tk-kw">if</span> grade &gt;= <span class="tk-num">90</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;A - GPA 4.0&quot;</span>)
+<span class="tk-kw">elif</span> grade &gt;= <span class="tk-num">80</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;B - GPA 3.0&quot;</span>)
+<span class="tk-kw">elif</span> grade &gt;= <span class="tk-num">70</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;C - GPA 2.0&quot;</span>)
+<span class="tk-kw">elif</span> grade &gt;= <span class="tk-num">60</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;D - GPA 1.0&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;F - GPA 0.0&quot;</span>)</code></pre></div><div class="typed">User types: <kbd>84</kbd></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Enter grade: 84
+B - GPA 3.0</pre></details></div></article><article class="card sec"><h3><span class="num">4</span>Nested if: a decision inside a decision</h3><p>Put an <code>if</code> inside another, indented one more level. Use it when the second question <b>only matters</b> if the first answer was yes. Here the order size only matters for members.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>is_member = <span class="tk-kw">True</span>
+order = <span class="tk-num">12000</span>
+
+<span class="tk-kw">if</span> is_member:
+    <span class="tk-kw">if</span> order &gt; <span class="tk-num">10000</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 15%&quot;</span>)
+    <span class="tk-kw">else</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 5%&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;No discount&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Discount: 15%</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>Simplified tax brackets (practice only)</h3><p>Progressive tax means each rate applies <b>only to the slice of income inside its band</b>, not to the whole income. The fixed amounts (1,500 and 3,750) are the tax already owed on all the lower bands combined.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Annual income (EGP)</th><th>Tax</th><th>Where the fixed part comes from</th></tr></thead><tbody><tr><td>up to 30,000</td><td>0%</td><td>–</td></tr><tr><td>30,001 – 45,000</td><td>10% of the part above 30,000</td><td>–</td></tr><tr><td>45,001 – 60,000</td><td>1,500 + 15% of the part above 45,000</td><td>10% × 15,000 = 1,500</td></tr><tr><td>above 60,000</td><td>3,750 + 20% of the part above 60,000</td><td>1,500 + 15% × 15,000 = 3,750</td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">6</span>Worked example: progressive income tax</h3><p>Income 50,000 → it's in the 45,001–60,000 band → 1,500 + 15% × (50,000 − 45,000) = 1,500 + 750 = <b>2,250</b>.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>income = <span class="tk-bi">float</span>(<span class="tk-bi">input</span>(<span class="tk-str">&quot;Annual income: &quot;</span>))
+
+<span class="tk-kw">if</span> income &lt;= <span class="tk-num">30000</span>:
+    tax = <span class="tk-num">0</span>
+<span class="tk-kw">elif</span> income &lt;= <span class="tk-num">45000</span>:
+    tax = (income - <span class="tk-num">30000</span>) * <span class="tk-num">0.10</span>
+<span class="tk-kw">elif</span> income &lt;= <span class="tk-num">60000</span>:
+    tax = <span class="tk-num">1500</span> + (income - <span class="tk-num">45000</span>) * <span class="tk-num">0.15</span>
+<span class="tk-kw">else</span>:
+    tax = <span class="tk-num">3750</span> + (income - <span class="tk-num">60000</span>) * <span class="tk-num">0.20</span>
+
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Tax due: <span class="ph">{tax:,.2f}</span> EGP&quot;</span>)</code></pre></div><div class="typed">User types: <kbd>50000</kbd></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Annual income: 50000
+Tax due: 2,250.00 EGP</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li>In a chain, <b>exactly one</b> block runs: the first true one, or <code>else</code> if none are true.</li><li>Putting the low threshold first makes every later <code>elif</code> unreachable.</li><li><code>else grade &lt; 60:</code> is wrong because <code>else</code> never takes a condition. Use <code>elif</code>.</li><li>A nested if needs <b>two</b> levels of indentation, and its else lines up with its own if.</li><li>Tax brackets apply to the <b>part above</b> each threshold, not the whole income.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 8 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>score = <span class="tk-num">85</span>
+<span class="tk-kw">if</span> score &gt;= <span class="tk-num">90</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;A&quot;</span>)
+<span class="tk-kw">elif</span> score &gt;= <span class="tk-num">80</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;B&quot;</span>)
+<span class="tk-kw">elif</span> score &gt;= <span class="tk-num">70</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;C&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>A</span></button><button class="opt" data-ok="1"><b>B</b><span>B</span></button><button class="opt" data-ok="0"><b>C</b><span>C</span></button><button class="opt" data-ok="0"><b>D</b><span>B and C</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 85 >= 80 is the first true condition, so the chain stops there.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">In an if / elif / else chain, how many blocks can run?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>All the true ones</span></button><button class="opt" data-ok="1"><b>B</b><span>Exactly one</span></button><button class="opt" data-ok="0"><b>C</b><span>Always two</span></button><button class="opt" data-ok="0"><b>D</b><span>None</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Only the first true block runs, or else if none are true.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>is_member = <span class="tk-kw">False</span>
+order = <span class="tk-num">20000</span>
+<span class="tk-kw">if</span> is_member:
+    <span class="tk-kw">if</span> order &gt; <span class="tk-num">10000</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 15%&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;No discount&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Discount: 15%</span></button><button class="opt" data-ok="0"><b>B</b><span>Discount: 5%</span></button><button class="opt" data-ok="1"><b>C</b><span>No discount</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The outer if is False, so Python goes straight to its else. The inner if is never checked.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>amount = <span class="tk-num">10000</span>
+<span class="tk-kw">if</span> amount &gt; <span class="tk-num">10000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Major&quot;</span>)
+<span class="tk-kw">elif</span> amount &gt; <span class="tk-num">1000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Moderate&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Minor&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Major</span></button><button class="opt" data-ok="1"><b>B</b><span>Moderate</span></button><button class="opt" data-ok="0"><b>C</b><span>Minor</span></button><button class="opt" data-ok="0"><b>D</b><span>Major and Moderate</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 10000 > 10000 is False (it's equal), and 10000 > 1000 is True.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>grade = <span class="tk-num">95</span>
+<span class="tk-kw">if</span> grade &gt;= <span class="tk-num">70</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;C&quot;</span>)
+<span class="tk-kw">elif</span> grade &gt;= <span class="tk-num">90</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;A&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>A</span></button><button class="opt" data-ok="1"><b>B</b><span>C</span></button><button class="opt" data-ok="0"><b>C</b><span>A and C</span></button><button class="opt" data-ok="0"><b>D</b><span>Nothing</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The first check, 95 >= 70, is already True. That's the wrong-order trap.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">With the course's brackets, what is the tax on 45,000?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>income = <span class="tk-num">45000</span>
+<span class="tk-kw">if</span> income &lt;= <span class="tk-num">30000</span>:
+    tax = <span class="tk-num">0</span>
+<span class="tk-kw">elif</span> income &lt;= <span class="tk-num">45000</span>:
+    tax = (income - <span class="tk-num">30000</span>) * <span class="tk-num">0.10</span>
+<span class="tk-kw">else</span>:
+    tax = -<span class="tk-num">1</span>
+<span class="tk-bi">print</span>(tax)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>4500.0</span></button><button class="opt" data-ok="1"><b>B</b><span>1500.0</span></button><button class="opt" data-ok="0"><b>C</b><span>0</span></button><button class="opt" data-ok="0"><b>D</b><span>2250.0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 45,000 ≤ 45,000, so it's the 10% band: 10% × 15,000 = 1,500.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">Which line is a mistake?</div></div>
+  
+  <div class="opts mono"><button class="opt" data-ok="0"><b>A</b><span>elif grade &gt;= 60:</span></button><button class="opt" data-ok="0"><b>B</b><span>else:</span></button><button class="opt" data-ok="1"><b>C</b><span>else grade &lt; 60:</span></button><button class="opt" data-ok="0"><b>D</b><span>if grade &gt;= 90:</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> else takes no condition.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>is_member = <span class="tk-kw">True</span>
+order = <span class="tk-num">8000</span>
+<span class="tk-kw">if</span> is_member:
+    <span class="tk-kw">if</span> order &gt; <span class="tk-num">10000</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 15%&quot;</span>)
+    <span class="tk-kw">else</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 5%&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;No discount&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>Discount: 15%</span></button><button class="opt" data-ok="1"><b>B</b><span>Discount: 5%</span></button><button class="opt" data-ok="0"><b>C</b><span>No discount</span></button><button class="opt" data-ok="0"><b>D</b><span>Nothing</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> A member with an order that isn't over 10,000 gets the inner else.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-calc">Work it out</span></div>
+  <div class="p-text">Using the grading program in section 3, write the letter each grade gets: <b>60, 79, 80, 100, 59</b>.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Grade</th><th>Letter</th><th>First true check</th></tr></thead><tbody><tr><td>60</td><td>D</td><td>≥ 60</td></tr><tr><td>79</td><td>C</td><td>≥ 70</td></tr><tr><td>80</td><td>B</td><td>≥ 80</td></tr><tr><td>100</td><td>A</td><td>≥ 90</td></tr><tr><td>59</td><td>F</td><td>none, so else</td></tr></tbody></table></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-calc">Work it out</span></div>
+  <div class="p-text">Using the simplified brackets, work out the tax by hand for incomes of <b>28,000</b>, <b>40,000</b> and <b>72,000</b>. Show which band each falls in.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ul><li>28,000: first band, so <b>0</b></li><li>40,000: 10% × (40,000 − 30,000) = <b>1,000</b></li><li>72,000: 3,750 + 20% × (72,000 − 60,000) = 3,750 + 2,400 = <b>6,150</b></li></ul></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Predict the output. Then explain why it isn't Gold, and fix the code.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>sales = <span class="tk-num">120000</span>
+<span class="tk-kw">if</span> sales &gt; <span class="tk-num">50000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Silver&quot;</span>)
+<span class="tk-kw">elif</span> sales &gt; <span class="tk-num">100000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Gold&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Bronze&quot;</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>120,000 > 50,000 is already True, so the chain stops at Silver. Fix: check the <b>higher</b> threshold first.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>sales = <span class="tk-num">120000</span>
+<span class="tk-kw">if</span> sales &gt; <span class="tk-num">100000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Gold&quot;</span>)
+<span class="tk-kw">elif</span> sales &gt; <span class="tk-num">50000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Silver&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Bronze&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">Silver</pre></div><div class="out"><div class="code-lbl">The fixed code prints</div><pre class="out-pre">Gold</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">Receivables aging: ask how many days since the invoice, then print <b>Current</b> (≤ 30), <b>31-60 days</b>, <b>61-90 days</b>, or <b>Over 90 days: follow up</b>.</div>
+  <div class="typed">Pretend the user types: <kbd>75</kbd></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code>days = <span class="tk-bi">int</span>(<span class="tk-bi">input</span>(<span class="tk-str">&quot;Days since invoice: &quot;</span>))
+<span class="tk-kw">if</span> days &lt;= <span class="tk-num">30</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Current&quot;</span>)
+<span class="tk-kw">elif</span> days &lt;= <span class="tk-num">60</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;31-60 days&quot;</span>)
+<span class="tk-kw">elif</span> days &lt;= <span class="tk-num">90</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;61-90 days&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Over 90 days: follow up&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Days since invoice: 75
+61-90 days</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Rewrite the nested member-discount code from section 4 <b>without nesting</b>, using <code>if / elif / else</code> and <code>and</code>.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>The elif only runs if the first check failed, so “member but small order” is covered by just <code>elif is_member</code>.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>is_member = <span class="tk-kw">True</span>
+order = <span class="tk-num">12000</span>
+<span class="tk-kw">if</span> is_member <span class="tk-kw">and</span> order &gt; <span class="tk-num">10000</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 15%&quot;</span>)
+<span class="tk-kw">elif</span> is_member:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Discount: 5%&quot;</span>)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;No discount&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Discount: 15%</pre></div></div></details>
+</div>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-10.html">← Week 10</a><a class="pill" href="week-12.html">Week 12 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+</footer>
+<script src="study.js"></script>
+</body>
+</html>
