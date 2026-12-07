@@ -20,7 +20,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from content import WEEKS  # noqa: E402
 
-OUT = HERE.parent.parent  # the site is served from the repo root
+OUT = HERE.parent.parent                    # Rues Space: the site is served from the repo root
+SECTION_DIR = "application-development"     # this course lives in the Application Development section
+COURSE = OUT / SECTION_DIR
 
 # --------------------------------------------------------------------------
 # running snippets
@@ -177,7 +179,7 @@ def table(headers, rows, cls="tbl"):
 
 
 # ---- tiny SVG charts for the matplotlib week -------------------------------
-PALETTE = ["#bf552d", "#2c6e8a", "#c08a2e", "#3f7a52", "#7a4f8a"]
+PALETTE = ["#d07a98", "#86679c", "#c9956b", "#5f9a7a", "#7f9cc4"]  # calm pinks / mauves
 
 
 def svg_line(labels, series, title):
@@ -232,7 +234,7 @@ def svg_pie(labels, values, title):
         x0, y0 = cx + rad * math.cos(a0), cy + rad * math.sin(a0)
         x1, y1 = cx + rad * math.cos(a1), cy + rad * math.sin(a1)
         c = PALETTE[i % len(PALETTE)]
-        parts.append(f'<path d="M{cx},{cy} L{x0:.1f},{y0:.1f} A{rad},{rad} 0 {large} 1 {x1:.1f},{y1:.1f} Z" fill="{c}" stroke="#fcf8ef" stroke-width="2"/>')
+        parts.append(f'<path d="M{cx},{cy} L{x0:.1f},{y0:.1f} A{rad},{rad} 0 {large} 1 {x1:.1f},{y1:.1f} Z" fill="{c}" stroke="#fffbfc" stroke-width="2"/>')
         mid = (a0 + a1) / 2
         parts.append(f'<text x="{cx+rad*0.62*math.cos(mid):.1f}" y="{cy+rad*0.62*math.sin(mid)+4:.1f}" class="pl" text-anchor="middle">{100*v/total:.1f}%</text>')
         parts.append(f'<rect x="320" y="{70+i*26}" width="14" height="14" fill="{c}"/>'
@@ -251,7 +253,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400
          "&family=El+Messiri:wght@500;600&display=swap")
 
 
-def shell(title, body, desc):
+def shell(title, body, desc, base="../", meta="Rues Space · Application Development · Python for Accountants"):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -262,7 +264,7 @@ def shell(title, body, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{base}style.css">
 </head>
 <body>
 {body}
@@ -270,9 +272,9 @@ def shell(title, body, desc):
   <div class="footer-divider"></div>
   <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
   <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
-  <div class="footer-meta">Python for Accountants · explanations, questions &amp; on-paper practice</div>
+  <div class="footer-meta">{meta}</div>
 </footer>
-<script src="study.js"></script>
+<script src="{base}study.js"></script>
 </body>
 </html>
 """
@@ -487,7 +489,7 @@ def render_week(w, prev_w, next_w):
 
     bottom = f'<nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn">{nav_prev}{nav_next}</div></nav>'
     body = f'<div class="wrap">{topnav}{head}{explain}{questions}{paper}{summary}{flash}{bottom}</div>'
-    return shell(f"Week {n}: {strip_tags(w['title'])} | Python for Accountants", body,
+    return shell(f"Week {n}: {strip_tags(w['title'])} | Rues Space", body,
                  f"Week {n} of Python for Accountants explained simply, with questions and on-paper practice.")
 
 
@@ -512,9 +514,9 @@ def render_index():
     total_p = sum(len(w["paper"]) for w in WEEKS)
     total_f = sum(len(w["flash"]) for w in WEEKS)
     body = f"""<div class="wrap">
-<nav class="topnav"><span></span><a class="pill" href="flashcards.html">🃏 Flashcards</a></nav>
+<nav class="topnav"><a class="pill home" href="../index.html">← Rues Space</a><a class="pill" href="flashcards.html">🃏 Flashcards</a></nav>
 <header class="site">
-  <div class="eyebrow">Accounting Applications Development · Weeks 5–15</div>
+  <div class="eyebrow">Rues Space · Application Development · Weeks 5–15</div>
   <h1>Python for Accountants</h1>
   <div class="sub">Every week explained the way you'd explain it to a friend, then questions, then a try on paper</div>
   <div class="rule"></div>
@@ -545,7 +547,7 @@ def render_index():
 <h2 class="part"><span>Slides 94–143</span> Weeks 12–15</h2>
 <div class="weeks">{''.join(later)}</div>
 </div>"""
-    return shell("Python for Accountants | Week-by-week study guide", body,
+    return shell("Python for Accountants | Rues Space", body,
                  "Week-by-week explanations, self-marking questions and on-paper practice for Python for Accountants.")
 
 
@@ -572,7 +574,7 @@ def render_summary_page():
 <p class="sum-tip">Tip: cover the <b>Result</b> column with your hand and say each answer before you look.</p>
 {''.join(blocks)}
 </div>"""
-    return shell("Revision Sheet | Python for Accountants", body,
+    return shell("Revision Sheet · Python for Accountants | Rues Space", body,
                  "Every week of Python for Accountants summed up on one page for quick revision.")
 
 
@@ -588,8 +590,61 @@ def render_flash_page():
 </header>
 {deck_html("deck-all", WEEKS, filter_chips=True)}
 </div>"""
-    return shell("Flashcards | Python for Accountants", body,
+    return shell("Flashcards · Python for Accountants | Rues Space", body,
                  "Flashcards for every week of Python for Accountants, with shuffle and spaced drilling.")
+
+
+# Rues Space home: one block per section. Add a dict here to add a section.
+SECTIONS = [
+    dict(id="application-development", name="Application Development",
+         blurb="Learning to build small accounting tools with code, from the very first line.",
+         courses=[dict(title="Python for Accountants", dir=SECTION_DIR, weeks=WEEKS,
+                       meta="Weeks 5–15 · 11 lectures",
+                       about="Every week explained like you'd explain it to a friend, then questions, "
+                             "practice on paper, a summary and flashcards.")]),
+]
+
+
+def render_home():
+    nav = "".join(f'<a href="#{s["id"]}">{s["name"]}</a>' for s in SECTIONS)
+    blocks = []
+    for k, s in enumerate(SECTIONS, 1):
+        courses = []
+        for c in s["courses"]:
+            ws = c["weeks"]
+            d = c["dir"]
+            chips = "".join(f'<a href="{d}/{week_file(w["n"])}" title="{esc(strip_tags(w["title"]))}">{w["n"]}</a>' for w in ws)
+            stats = [(sum(len(w["sections"]) for w in ws), "explanations"), (sum(len(w["quiz"]) for w in ws), "questions"),
+                     (sum(len(w["paper"]) for w in ws), "on paper"), (sum(len(w["flash"]) for w in ws), "flashcards")]
+            stat_html = "".join(f"<div><b>{v}</b><span>{lbl}</span></div>" for v, lbl in stats)
+            courses.append(f"""<article class="course card">
+  <div class="course-head"><span class="course-icon" aria-hidden="true">🐍</span>
+    <div><div class="wk-meta">{c['meta']}</div><h3><a href="{d}/index.html">{c['title']}</a></h3></div></div>
+  <p>{c['about']}</p>
+  <div class="stats">{stat_html}</div>
+  <div class="course-weeks"><span>Jump to week</span>{chips}</div>
+  <div class="course-actions">
+    <a class="btn" href="{d}/index.html">Open the course</a>
+    <a class="btn ghost" href="{d}/summary.html">📝 Revision sheet</a>
+    <a class="btn ghost" href="{d}/flashcards.html">🃏 Flashcards</a>
+  </div>
+</article>""")
+        blocks.append(f"""<section class="space-section" id="{s['id']}">
+  <div class="section-head"><span class="section-num">Section {k:02d}</span><h2>{s['name']}</h2><p>{s['blurb']}</p></div>
+  {''.join(courses)}
+</section>""")
+    body = f"""<div class="wrap">
+<header class="site home-hero">
+  <div class="eyebrow">Study space</div>
+  <h1>Rues Space</h1>
+  <div class="sub">Calm, simple study notes. One section per subject: read, practise, revise.</div>
+  <div class="rule"></div>
+</header>
+<nav class="section-nav" aria-label="Sections"><span>Sections</span>{nav}</nav>
+{''.join(blocks)}
+</div>"""
+    return shell("Rues Space", body, "Rues Space: calm study notes, practice and flashcards, one section per subject.",
+                 base="", meta="Rues Space · study notes, practice &amp; flashcards")
 
 
 def main():
@@ -605,28 +660,20 @@ def main():
     print(f"checked {len(WEEKS)} weeks, {snippets} runnable snippets: all outputs match")
     if "--check" in sys.argv:
         return
-    OUT.mkdir(exist_ok=True)
+    COURSE.mkdir(parents=True, exist_ok=True)
     for i, w in enumerate(WEEKS):
         prev_w = WEEKS[i - 1] if i else None
         next_w = WEEKS[i + 1] if i + 1 < len(WEEKS) else None
-        (OUT / week_file(w["n"])).write_text(render_week(w, prev_w, next_w), encoding="utf-8")
-    (OUT / "index.html").write_text(render_index(), encoding="utf-8")
-    (OUT / "summary.html").write_text(render_summary_page(), encoding="utf-8")
-    (OUT / "flashcards.html").write_text(render_flash_page(), encoding="utf-8")
+        (COURSE / week_file(w["n"])).write_text(render_week(w, prev_w, next_w), encoding="utf-8")
+    (COURSE / "index.html").write_text(render_index(), encoding="utf-8")
+    (COURSE / "summary.html").write_text(render_summary_page(), encoding="utf-8")
+    (COURSE / "flashcards.html").write_text(render_flash_page(), encoding="utf-8")
+    (OUT / "index.html").write_text(render_home(), encoding="utf-8")
     flash_checked = sum(1 for w in WEEKS for c in w["flash"] if c["code"] and (c["out"] is not None or c["err"]))
     print(f"flashcards: {sum(len(w['flash']) for w in WEEKS)} cards, {flash_checked} code answers checked")
     cheats = sum(1 for w in WEEKS for c in w["summary"]["cheat"] if c[2] is not None)
     print(f"summary results checked: {cheats}")
-    # the pages used to live in python/: keep those old links working
-    pages = [week_file(w["n"]) for w in WEEKS] + ["index.html", "summary.html", "flashcards.html"]
-    (OUT / "python").mkdir(exist_ok=True)
-    for name in pages:
-        (OUT / "python" / name).write_text(
-            f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
-            f'<meta http-equiv="refresh" content="0; url=../{name}"><link rel="canonical" href="../{name}">'
-            f'<p>This page moved to <a href="../{name}">../{name}</a>.</p>\n', encoding="utf-8")
-    print(f"wrote {len(WEEKS) + 3} pages to {OUT} (+ {len(pages)} redirects in python/)")
-
+    print(f"wrote Rues Space home + {len(WEEKS) + 3} pages in {SECTION_DIR}/")
 
 if __name__ == "__main__":
     main()
