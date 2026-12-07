@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from content import WEEKS  # noqa: E402
 
-OUT = HERE.parent.parent / "python"
+OUT = HERE.parent.parent  # the site is served from the repo root
 
 # --------------------------------------------------------------------------
 # running snippets
@@ -512,7 +512,7 @@ def render_index():
     total_p = sum(len(w["paper"]) for w in WEEKS)
     total_f = sum(len(w["flash"]) for w in WEEKS)
     body = f"""<div class="wrap">
-<nav class="topnav"><a class="pill home" href="../index.html">← Entrepreneurship guide</a><span></span></nav>
+<nav class="topnav"><span></span><a class="pill" href="flashcards.html">🃏 Flashcards</a></nav>
 <header class="site">
   <div class="eyebrow">Accounting Applications Development · Weeks 5–15</div>
   <h1>Python for Accountants</h1>
@@ -617,7 +617,15 @@ def main():
     print(f"flashcards: {sum(len(w['flash']) for w in WEEKS)} cards, {flash_checked} code answers checked")
     cheats = sum(1 for w in WEEKS for c in w["summary"]["cheat"] if c[2] is not None)
     print(f"summary results checked: {cheats}")
-    print(f"wrote {len(WEEKS) + 3} pages to {OUT}")
+    # the pages used to live in python/: keep those old links working
+    pages = [week_file(w["n"]) for w in WEEKS] + ["index.html", "summary.html", "flashcards.html"]
+    (OUT / "python").mkdir(exist_ok=True)
+    for name in pages:
+        (OUT / "python" / name).write_text(
+            f'<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
+            f'<meta http-equiv="refresh" content="0; url=../{name}"><link rel="canonical" href="../{name}">'
+            f'<p>This page moved to <a href="../{name}">../{name}</a>.</p>\n', encoding="utf-8")
+    print(f"wrote {len(WEEKS) + 3} pages to {OUT} (+ {len(pages)} redirects in python/)")
 
 
 if __name__ == "__main__":
