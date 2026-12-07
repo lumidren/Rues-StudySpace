@@ -23,7 +23,7 @@
   <p>A library is <b>ready-made code</b> you <code>import</code> instead of writing yourself. With <code>import matplotlib.pyplot as plt</code>: <b>line</b> = change over time, <b>bar</b> = compare categories, <b>pie</b> = parts of a whole.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -167,6 +167,14 @@ plt.show()</code></pre></div>
   <div class="ruled"><i></i><i></i><i></i><i></i></div>
   <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Slice</th><th>Working</th><th>Pie shows</th></tr></thead><tbody><tr><td>Rent</td><td>5,000 ÷ 21,500</td><td>23.3%</td></tr><tr><td>Salaries</td><td>12,000 ÷ 21,500</td><td>55.8%</td></tr><tr><td>Utilities</td><td>1,500 ÷ 21,500</td><td>7.0%</td></tr><tr><td>Marketing</td><td>3,000 ÷ 21,500</td><td>14.0%</td></tr></tbody></table></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>A <b>library</b> is ready-made code. <code>import matplotlib.pyplot as plt</code> at the top, and <code>pip install</code> only once.</li><li><b>Line</b> = change over time · <b>bar</b> = compare categories · <b>pie</b> = parts of one whole.</li><li>Add <code>plt.title()</code>, <code>plt.xlabel()</code> and <code>plt.ylabel()</code>. <code>plt.legend()</code> needs <code>label=</code> on each series.</li><li><code>plt.savefig("file.png")</code> <b>before</b> <code>plt.show()</code>.</li><li>The x list and the y list must be the same length.</li><li>Other libraries: <b>pandas</b> (tables and ledgers) and <b>numpy</b> (fast number crunching).</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">plt.plot(months, revenue)</code></td><td>line chart</td><td>–</td></tr><tr><td><code class="c">plt.bar(categories, amounts)</code></td><td>bar chart</td><td>–</td></tr><tr><td><code class="c">plt.pie(sizes, labels=labels)</code></td><td>pie chart</td><td>–</td></tr><tr><td><code class="c">plt.legend()</code></td><td>show the series names</td><td>–</td></tr><tr><td><code class="c">plt.savefig(&quot;chart.png&quot;)</code></td><td>save as an image</td><td>–</td></tr><tr><td><code class="c">plt.show()</code></td><td>display it</td><td>–</td></tr><tr><td><code class="c">round(12000 / 21500 * 100, 1)</code></td><td>a pie slice's %</td><td><code class="r">55.8</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-14">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-13.html">← Week 13</a><a class="pill" href="week-15.html">Week 15 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

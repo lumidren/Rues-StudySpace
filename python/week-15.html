@@ -23,7 +23,7 @@
   <p>When something breaks, <b>read the last line of the error first</b>: it names the problem and the line. A real tool is just the pieces combined: <b>function + list + loop + if + running total + f-string</b>.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>6</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -195,6 +195,14 @@ sales = [<span class="tk-num">1200</span>, <span class="tk-num">1800</span>, <sp
   <div class="ruled"><i></i><i></i></div>
   <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Line 7 uses <code>totl</code>, which was never created. It's almost certainly a typo for <code>total</code> (or the variable is used before the line that creates it).</p></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>Read the <b>last line</b> of an error first: it names the problem and the line.</li><li><b>SyntaxError</b>: a missing colon, quote or bracket. <b>IndentationError</b>: a body that isn't indented.</li><li><b>NameError</b>: a typo, or a variable used too early. <b>TypeError</b>: mixing text and numbers. <b>ZeroDivisionError</b>: dividing by 0, so guard it with an if.</li><li><code>range(len(names))</code> gives the positions 0, 1, 2…, so you can read two lists side by side.</li><li>A real tool is the pieces combined: <b>function + list + loop + if + running total + f-string</b>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">&quot;100&quot; + 50</code></td><td>text + number</td><td><code class="r">TypeError</code></td></tr><tr><td><code class="c">10 / 0</code></td><td>divide by zero</td><td><code class="r">ZeroDivisionError</code></td></tr><tr><td><code class="c">totl</code></td><td>misspelt name</td><td><code class="r">NameError</code></td></tr><tr><td><code class="c">if total &gt; 500 print(&quot;ok&quot;)</code></td><td>missing colon</td><td><code class="r">SyntaxError</code></td></tr><tr><td><code class="c">&quot;100&quot; * 2</code></td><td>text repeated</td><td><code class="r">100100</code></td></tr><tr><td><code class="c">list(range(len([&quot;Mona&quot;, &quot;Omar&quot;, &quot;Laila&quot;])))</code></td><td>positions of a list</td><td><code class="r">[0, 1, 2]</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-15">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-14.html">← Week 14</a><span></span></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

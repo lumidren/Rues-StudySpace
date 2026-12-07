@@ -23,7 +23,7 @@
   <p><code>def</code> <b>builds</b> a tool but doesn't use it, and <b>calling it</b> by name runs it. <code>return</code> <b>hands the answer back</b> so you can keep using it, while <code>print</code> only shows it. A function with no return gives back <b>None</b>.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -236,6 +236,18 @@ result = add_fee(<span class="tk-num">100</span>)
   <div class="ruled"><i></i><i></i><i></i><i></i></div>
   <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ul><li><code>def</code>: defines a function</li><li><code>bonus</code>: its name</li><li><code>salary</code>: a required parameter</li><li><code>rate=0.1</code>: a parameter with a default (used when the caller leaves it out)</li><li><code>:</code>: the indented body comes next</li></ul></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>A function is a reusable tool: <code>def name(parameters):</code> then an indented body.</li><li><code>def</code> only <b>builds</b> it. <b>Calling</b> <code>name(values)</code> runs it, as often as you like.</li><li>Values go into the parameters <b>in order</b>.</li><li><code>return</code> hands the answer back so you can store it. <code>print</code> only shows it. No return means <b>None</b>.</li><li>Default values (<code>rate=0.14</code>) are used when the caller leaves them out, and can be overridden.</li><li>Fix a function once and every call is fixed. Functions can contain if statements and be used inside loops.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="code"><div class="code-lbl">Using these functions</div><pre><code><span class="tk-kw">def</span> add_vat(price, rate=<span class="tk-num">0.14</span>):
+    <span class="tk-kw">return</span> <span class="tk-bi">round</span>(price * (<span class="tk-num">1</span> + rate), <span class="tk-num">2</span>)
+
+<span class="tk-kw">def</span> net_salary(basic, deductions):
+    <span class="tk-kw">return</span> basic - deductions</code></pre></div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">add_vat(1000)</code></td><td>uses the default 0.14</td><td><code class="r">1140.0</code></td></tr><tr><td><code class="c">add_vat(1000, 0.05)</code></td><td>overrides the default</td><td><code class="r">1050.0</code></td></tr><tr><td><code class="c">net_salary(8000, 500)</code></td><td>values in order</td><td><code class="r">7500</code></td></tr><tr><td><code class="c">net_salary(500, 8000)</code></td><td>wrong order</td><td><code class="r">-7500</code></td></tr><tr><td><code class="c">add_vat(net_salary(1500, 500))</code></td><td>one call inside another</td><td><code class="r">1140.0</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-13">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-12.html">← Week 12</a><a class="pill" href="week-14.html">Week 14 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

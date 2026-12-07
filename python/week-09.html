@@ -23,7 +23,7 @@
   <p><code>input()</code> <b>always gives you text</b>, even when the user types 500. So wrap it: <code>float(input("Price: "))</code>. <code>input</code> runs first, then <code>float</code> converts the text to a number.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -178,6 +178,14 @@ He said &quot;paid&quot;</pre></div></div></details>
   <div class="ruled"><i></i><i></i><i></i><i></i></div>
   <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Margin = 80 − 50 = <b>30</b> per unit. Break-even = 24,000 ÷ 30 = <b>800 units</b>. Check: 800 × 30 = 24,000, which exactly covers the fixed costs.</p></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li><code>input("Prompt: ")</code> waits for the user and <b>always returns text (str)</b>.</li><li>Convert before doing maths: <code>int(input(...))</code> for whole numbers, <code>float(input(...))</code> for amounts. input goes <b>inside</b>.</li><li>If you forget to convert, <code>"100" + 50</code> is a TypeError and <code>"3" * 2</code> gives 33.</li><li><code>int("12.5")</code> is a <b>ValueError</b>, so use <code>float()</code> for decimals.</li><li><code>\n</code> new line · <code>\t</code> tab (lines up columns) · <code>\"</code> a quote inside a string.</li><li>Break-even units = fixed costs ÷ (price − variable cost). The bracket is the contribution margin.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">float(input(&quot;Price: &quot;))</code></td><td>ask for an amount</td><td>–</td></tr><tr><td><code class="c">int(&quot;4&quot;) * 250</code></td><td>convert, then calculate</td><td><code class="r">1000</code></td></tr><tr><td><code class="c">&quot;3&quot; * 2</code></td><td>forgot to convert</td><td><code class="r">33</code></td></tr><tr><td><code class="c">&quot;100&quot; + 50</code></td><td>forgot to convert</td><td><code class="r">TypeError</code></td></tr><tr><td><code class="c">int(&quot;12.5&quot;)</code></td><td>int can't read decimals</td><td><code class="r">ValueError</code></td></tr><tr><td><code class="c">60000 / (150 - 90)</code></td><td>break-even units</td><td><code class="r">1000.0</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-9">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-08.html">← Week 8</a><a class="pill" href="week-10.html">Week 10 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

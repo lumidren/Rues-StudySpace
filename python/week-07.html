@@ -23,7 +23,7 @@
   <p><code>/</code> always gives a decimal. <code>//</code> keeps the <b>whole part</b> and <code>%</code> gives the <b>leftover</b>. Python follows <b>brackets → power → × ÷ → + −</b>, and you should <b>round money before you show it</b>.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -202,6 +202,14 @@ Total: 1140.0</pre></div></div></details>
   <div class="ruled"><i></i><i></i><i></i><i></i></div>
   <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Computers store decimals in binary, which can't hold most decimals exactly, so tiny errors appear. That's normal, and the fix is to round money before showing it, e.g. <code>round(total, 2)</code> or an f-string with <code>:.2f</code> (Week 8).</p></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li><code>/</code> always gives a float. <code>//</code> keeps the whole part. <code>%</code> gives the remainder. <code>**</code> is power.</li><li>Order: <b>( ) → ** → * / // % → + −</b>. When in doubt, add brackets.</li><li><code>round(x, 2)</code>, <code>max()</code>, <code>min()</code>, <code>abs()</code>: the built-in helpers for money.</li><li><code>+= -= *= /=</code> update a value in place, which is how running totals work.</li><li>Decimals can show tiny errors (<code>0.1 + 0.2</code>), so <b>always round money</b> before showing it.</li><li>Formulas: total with VAT = subtotal × (1 + rate) · compound interest = <code>P * (1 + r) ** n</code>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">7 / 2</code></td><td>divide</td><td><code class="r">3.5</code></td></tr><tr><td><code class="c">7 // 2</code></td><td>whole part</td><td><code class="r">3</code></td></tr><tr><td><code class="c">7 % 2</code></td><td>remainder</td><td><code class="r">1</code></td></tr><tr><td><code class="c">2 ** 3</code></td><td>power</td><td><code class="r">8</code></td></tr><tr><td><code class="c">2 + 3 * 4</code></td><td>multiplication first</td><td><code class="r">14</code></td></tr><tr><td><code class="c">round(1234.5678, 2)</code></td><td>round to 2 decimals</td><td><code class="r">1234.57</code></td></tr><tr><td><code class="c">abs(-343)</code></td><td>drop the minus sign</td><td><code class="r">343</code></td></tr><tr><td><code class="c">1729 // 100, 1729 % 100</code></td><td>pounds and piasters</td><td><code class="r">(17, 29)</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-7">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-06.html">← Week 6</a><a class="pill" href="week-08.html">Week 8 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

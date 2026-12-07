@@ -23,7 +23,7 @@
   <p>Python checks an <code>if / elif / else</code> chain <b>top to bottom</b> and runs <b>only the first true block</b>, then skips the rest. That's why the order matters: <b>check the biggest threshold first</b>.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -224,6 +224,14 @@ order = <span class="tk-num">12000</span>
 <span class="tk-kw">else</span>:
     <span class="tk-bi">print</span>(<span class="tk-str">&quot;No discount&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Discount: 15%</pre></div></div></details>
 </div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li><code>if / elif / else</code> is checked top to bottom, and <b>only the first true block runs</b>: exactly one block.</li><li><b>Check the highest threshold first</b>, or the low bar catches everything.</li><li><code>elif</code> has a condition and <code>else</code> never does.</li><li>A <b>nested if</b> sits inside another if, indented twice. Use it when the second question only matters if the first is True.</li><li>Progressive tax: each rate applies <b>only to the part above</b> its threshold. The fixed amounts are the tax from the lower bands.</li><li>Example: 50,000 → 1,500 + 15% × (50,000 − 45,000) = <b>2,250</b>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">elif amount &gt; 1000:</code></td><td>next check, only if the ones above failed</td><td>–</td></tr><tr><td><code class="c">else:</code></td><td>everything left over (no condition)</td><td>–</td></tr><tr><td><code class="c">(40000 - 30000) * 0.10</code></td><td>tax on 40,000</td><td><code class="r">1000.0</code></td></tr><tr><td><code class="c">1500 + (50000 - 45000) * 0.15</code></td><td>tax on 50,000</td><td><code class="r">2250.0</code></td></tr><tr><td><code class="c">3750 + (72000 - 60000) * 0.20</code></td><td>tax on 72,000</td><td><code class="r">6150.0</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-11">All weeks' summaries on one page →</a>
+  </div>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-10.html">← Week 10</a><a class="pill" href="week-12.html">Week 12 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>
