@@ -9,6 +9,7 @@ output that Python would not actually produce. Stdlib only.
 """
 import contextlib
 import html
+import json
 import io
 import math
 import re
@@ -90,6 +91,9 @@ def check_week(w):
         if p.get("verify"):
             # hidden check of an answer written by hand on the page
             expect(where + " (hidden check)", p["verify"], (), p.get("verify_out"), p.get("verify_err"))
+    for i, card in enumerate(w["flash"], 1):
+        if card["code"] and (card["out"] is not None or card["err"]):
+            expect(f"{tag} flashcard {i}", card["code"], card["inputs"], card["out"], card["err"])
     summ = w["summary"]
     for code, _meaning, result in summ["cheat"]:
         if result is None:
@@ -288,6 +292,47 @@ def week_file(n):
     return f"week-{n:02d}.html"
 
 
+def deck_cards(weeks):
+    """Flashcards as JSON-ready dicts (code pre-highlighted, outputs checked)."""
+    cards = []
+    for w in weeks:
+        for i, cd in enumerate(w["flash"], 1):
+            typed = ""
+            if cd["inputs"]:
+                typed = "User types: " + ", ".join(str(x) for x in cd["inputs"])
+            out = cd["out"]
+            if cd["err"]:
+                out = f"Python stops with a {cd['err']}"
+            cards.append({"id": f"{w['n']}-{i}", "w": w["n"], "f": cd["f"], "b": cd["b"],
+                          "code": hl(cd["code"]) if cd["code"] else "", "typed": typed,
+                          "out": out or "", "err": bool(cd["err"])})
+    return cards
+
+
+def deck_html(deck_id, weeks, filter_chips=False):
+    data = json.dumps(deck_cards(weeks), ensure_ascii=False).replace("</", "<\\/")
+    chips = ""
+    if filter_chips:
+        chips = ('<div class="deck-filter" role="group" aria-label="Weeks in the deck"><span>Weeks</span>'
+                 + "".join(f'<button class="chip on" data-week="{w["n"]}" aria-pressed="true">{w["n"]}</button>' for w in weeks)
+                 + '<button class="chip all" data-week="all">All</button></div>')
+    return f"""<div class="deck" data-deck="{deck_id}">
+  {chips}
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="{deck_id}">{data}</script>"""
+
+
 def summary_body(w):
     """The revision summary of one week: key points + code to remember."""
     s = w["summary"]
@@ -326,7 +371,7 @@ def render_week(w, prev_w, next_w):
   <p>{w['big_idea']}</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>{len(w['quiz'])}</b></a><a href="#paper">③ Try it on paper <b>{len(w['paper'])}</b></a><a href="#summary">④ Summary</a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>{len(w['quiz'])}</b></a><a href="#paper">③ Try it on paper <b>{len(w['paper'])}</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>{len(w['flash'])}</b></a>
 </div>"""
 
     # ① explanation
@@ -433,8 +478,15 @@ def render_week(w, prev_w, next_w):
   </div>
 </section>"""
 
+    flash = f"""
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  {deck_html(f"deck-{n}", [w])}
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
+</section>"""
+
     bottom = f'<nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn">{nav_prev}{nav_next}</div></nav>'
-    body = f'<div class="wrap">{topnav}{head}{explain}{questions}{paper}{summary}{bottom}</div>'
+    body = f'<div class="wrap">{topnav}{head}{explain}{questions}{paper}{summary}{flash}{bottom}</div>'
     return shell(f"Week {n}: {strip_tags(w['title'])} | Python for Accountants", body,
                  f"Week {n} of Python for Accountants explained simply, with questions and on-paper practice.")
 
@@ -452,12 +504,13 @@ def render_index():
   <div class="wk-n"><small>Week</small>{w['n']}</div>
   <div class="wk-body"><div class="wk-meta">Lecture {w['lecture']} · slides {w['slides']}</div>
   <h3>{w['title']}</h3><div class="chips">{chips}</div>
-  <div class="wk-count">{len(w['sections'])} explanations · {len(w['quiz'])} questions · {len(w['paper'])} on paper</div></div>
+  <div class="wk-count">{len(w['sections'])} explanations · {len(w['quiz'])} questions · {len(w['paper'])} on paper · {len(w['flash'])} flashcards</div></div>
 </a>""")
     first = [c for w, c in zip(WEEKS, cards) if w["n"] <= 11]
     later = [c for w, c in zip(WEEKS, cards) if w["n"] > 11]
     total_q = sum(len(w["quiz"]) for w in WEEKS)
     total_p = sum(len(w["paper"]) for w in WEEKS)
+    total_f = sum(len(w["flash"]) for w in WEEKS)
     body = f"""<div class="wrap">
 <nav class="topnav"><a class="pill home" href="../index.html">← Entrepreneurship guide</a><span></span></nav>
 <header class="site">
@@ -473,6 +526,7 @@ def render_index():
     <li><b>② Questions:</b> multiple choice that marks itself and tells you why. {total_q} in total.</li>
     <li><b>③ Try it on paper:</b> predict outputs, trace variables, write small programs by hand. Print the worksheet if you like. {total_p} in total.</li>
     <li><b>④ Summary:</b> the whole week on one card (key points plus the code to remember) for quick revision.</li>
+    <li><b>⑤ Flashcards:</b> flip, then mark “Got it” or “Still learning” and drill only the ones you don't know yet. {total_f} in total.</li>
   </ol>
   <p class="note">Every code example and output on these pages was run through Python, so what you see is exactly what Python prints. The weekly graded assignments aren't solved here. The practice uses different numbers and problems so you still do your own work.</p>
 </div>
@@ -480,6 +534,11 @@ def render_index():
   <span class="rv-icon" aria-hidden="true">📝</span>
   <span><b>Revision sheet: every week's summary on one page</b>
   <small>Quick to read the night before, and you can print it.</small></span>
+</a>
+<a class="card revise fc-link" href="flashcards.html">
+  <span class="rv-icon" aria-hidden="true">🃏</span>
+  <span><b>All flashcards: pick any weeks and drill them together</b>
+  <small>{total_f} cards, shuffle them, and keep only the ones you don't know yet.</small></span>
 </a>
 <h2 class="part"><span>Slides 1–93</span> Weeks 5–11</h2>
 <div class="weeks">{''.join(first)}</div>
@@ -517,6 +576,22 @@ def render_summary_page():
                  "Every week of Python for Accountants summed up on one page for quick revision.")
 
 
+def render_flash_page():
+    total = sum(len(w["flash"]) for w in WEEKS)
+    body = f"""<div class="wrap">
+<nav class="topnav"><a class="pill home" href="index.html">← All weeks</a><a class="pill" href="summary.html">Revision sheet</a></nav>
+<header class="site">
+  <div class="eyebrow">Python for Accountants · Weeks 5–15</div>
+  <h1>Flashcards</h1>
+  <div class="sub">{total} cards. Choose the weeks, flip, and keep drilling the ones you don't know yet</div>
+  <div class="rule"></div>
+</header>
+{deck_html("deck-all", WEEKS, filter_chips=True)}
+</div>"""
+    return shell("Flashcards | Python for Accountants", body,
+                 "Flashcards for every week of Python for Accountants, with shuffle and spaced drilling.")
+
+
 def main():
     for w in WEEKS:
         check_week(w)
@@ -537,9 +612,12 @@ def main():
         (OUT / week_file(w["n"])).write_text(render_week(w, prev_w, next_w), encoding="utf-8")
     (OUT / "index.html").write_text(render_index(), encoding="utf-8")
     (OUT / "summary.html").write_text(render_summary_page(), encoding="utf-8")
+    (OUT / "flashcards.html").write_text(render_flash_page(), encoding="utf-8")
+    flash_checked = sum(1 for w in WEEKS for c in w["flash"] if c["code"] and (c["out"] is not None or c["err"]))
+    print(f"flashcards: {sum(len(w['flash']) for w in WEEKS)} cards, {flash_checked} code answers checked")
     cheats = sum(1 for w in WEEKS for c in w["summary"]["cheat"] if c[2] is not None)
     print(f"summary results checked: {cheats}")
-    print(f"wrote {len(WEEKS) + 2} pages to {OUT}")
+    print(f"wrote {len(WEEKS) + 3} pages to {OUT}")
 
 
 if __name__ == "__main__":
