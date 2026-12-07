@@ -170,6 +170,41 @@ details.answer summary::before{content:"✓ ";}
 .chips span{font-size:.78rem;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .wk-count{font-size:.8rem;color:var(--ink-soft);margin-top:6px}
 
+/* summary */
+.summary{border-top:5px solid var(--good)}
+.sum-intro{color:var(--ink-soft);font-style:italic;margin-bottom:14px}
+.sum-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.sum-head > div{min-width:0}
+.summary li code,.summary p code{white-space:normal;word-break:break-word} /* let long inline code wrap on phones */
+.sum-lbl{font-family:'Fraunces',serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--good);margin-bottom:6px}
+.sum-points{list-style:none;padding:0;display:grid;gap:7px}
+.sum-points li{position:relative;padding-left:26px}
+.sum-points li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:var(--good-bg);color:var(--good);
+  font-size:.75rem;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.tbl.cheat td:first-child{white-space:nowrap}
+.tbl.cheat code.c,.tbl.cheat code.r{white-space:pre;font-size:.84em}
+.tbl.cheat code.r{background:var(--good-bg);border-color:#c3dcc0}
+.summary .code{margin-bottom:8px}
+.sum-all{display:inline-block;margin-top:14px;font-family:'Fraunces',serif;font-weight:600;text-decoration:none}
+.sum-all:hover{text-decoration:underline}
+.revise{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border-left:5px solid var(--good);transition:transform .15s ease}
+.revise:hover{transform:translateY(-2px)}
+.rv-icon{font-size:1.8rem}
+.revise b{font-family:'Fraunces',serif;display:block;font-size:1.08rem}
+.revise small{color:var(--ink-soft);font-size:.9rem}
+.sum-toc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-bottom:10px}
+.sum-toc span{font-family:'Fraunces',serif;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-right:4px}
+.sum-toc a{font-family:'Fraunces',serif;font-weight:700;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);
+  border-radius:10px;min-width:38px;text-align:center;padding:5px 8px}
+.sum-toc a:hover{border-color:var(--accent)}
+.sum-tip{text-align:center;color:var(--ink-soft);font-size:.92rem;margin-bottom:18px}
+.sum-week{scroll-margin-top:14px}
+.sum-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+.sum-head h2{font-family:'Fraunces',serif;font-size:1.35rem;line-height:1.2;margin:2px 0 6px}
+.wk-n.sm{flex:0 0 60px;height:60px;font-size:1.5rem}
+.sum-big{font-size:.97rem;background:var(--paper-2);border-radius:10px;padding:8px 12px}
+button.pill{cursor:pointer}
+
 /* footer */
 .site-footer{max-width:800px;margin:40px auto 0;text-align:center}
 .footer-divider{height:1px;background:var(--line);margin-bottom:18px}
@@ -201,4 +236,7 @@ details.answer summary::before{content:"✓ ";}
   .ruled i{display:block;height:24pt;border-bottom:1px solid #999}
   body.print-key .ruled{display:none}
   body.print-key details.answer summary{color:#000}
+  .topnav,.sum-toc,.sum-tip,.sum-all,.site-footer{display:none!important}
+  .sum-big,.tbl th{background:#f2f2f2!important}
+  .tbl.cheat code.r{background:#fff!important}
 }
