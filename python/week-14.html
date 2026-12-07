@@ -23,7 +23,7 @@
   <p>A library is <b>ready-made code</b> you <code>import</code> instead of writing yourself. With <code>import matplotlib.pyplot as plt</code>: <b>line</b> = change over time, <b>bar</b> = compare categories, <b>pie</b> = parts of a whole.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -175,6 +175,25 @@ plt.show()</code></pre></div>
     <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>A <b>library</b> is ready-made code. <code>import matplotlib.pyplot as plt</code> at the top, and <code>pip install</code> only once.</li><li><b>Line</b> = change over time · <b>bar</b> = compare categories · <b>pie</b> = parts of one whole.</li><li>Add <code>plt.title()</code>, <code>plt.xlabel()</code> and <code>plt.ylabel()</code>. <code>plt.legend()</code> needs <code>label=</code> on each series.</li><li><code>plt.savefig("file.png")</code> <b>before</b> <code>plt.show()</code>.</li><li>The x list and the y list must be the same length.</li><li>Other libraries: <b>pandas</b> (tables and ledgers) and <b>numpy</b> (fast number crunching).</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">plt.plot(months, revenue)</code></td><td>line chart</td><td>–</td></tr><tr><td><code class="c">plt.bar(categories, amounts)</code></td><td>bar chart</td><td>–</td></tr><tr><td><code class="c">plt.pie(sizes, labels=labels)</code></td><td>pie chart</td><td>–</td></tr><tr><td><code class="c">plt.legend()</code></td><td>show the series names</td><td>–</td></tr><tr><td><code class="c">plt.savefig(&quot;chart.png&quot;)</code></td><td>save as an image</td><td>–</td></tr><tr><td><code class="c">plt.show()</code></td><td>display it</td><td>–</td></tr><tr><td><code class="c">round(12000 / 21500 * 100, 1)</code></td><td>a pie slice's %</td><td><code class="r">55.8</code></td></tr></tbody></table></div></div></div>
     <a class="sum-all" href="summary.html#week-14">All weeks' summaries on one page →</a>
   </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-14">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-14">[{"id": "14-1", "w": 14, "f": "What is a <b>library<\/b>?", "b": "Ready-made code you import instead of writing it yourself.", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-2", "w": 14, "f": "How do you import matplotlib?", "b": "<code>import matplotlib.pyplot as plt<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-3", "w": 14, "f": "Line, bar or pie for <b>change over time<\/b>?", "b": "<b>Line<\/b>: <code>plt.plot(x, y)<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-4", "w": 14, "f": "Line, bar or pie for <b>comparing categories<\/b>?", "b": "<b>Bar<\/b>: <code>plt.bar(x, y)<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-5", "w": 14, "f": "Line, bar or pie for <b>parts of a whole<\/b>?", "b": "<b>Pie<\/b>: <code>plt.pie(values, labels=...)<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-6", "w": 14, "f": "Add a title and axis labels?", "b": "<code>plt.title()<\/code>, <code>plt.xlabel()<\/code>, <code>plt.ylabel()<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-7", "w": 14, "f": "Why is my legend empty?", "b": "Each <code>plt.plot<\/code> needs <code>label=\"...\"<\/code> before <code>plt.legend()<\/code> can show it.", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-8", "w": 14, "f": "Save a chart as an image?", "b": "<code>plt.savefig(\"chart.png\")<\/code>, called <b>before<\/b> <code>plt.show()<\/code>.", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-9", "w": 14, "f": "What are pandas and numpy for?", "b": "<b>pandas<\/b>: tables of data (e.g. a ledger from Excel). <b>numpy<\/b>: fast number crunching.", "code": "", "typed": "", "out": "", "err": false}, {"id": "14-10", "w": 14, "f": "What % does a pie show for 12,000 of 21,500?", "b": "Slice ÷ total × 100, to 1 decimal.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">round<\/span>(<span class=\"tk-num\">12000<\/span> / <span class=\"tk-num\">21500<\/span> * <span class=\"tk-num\">100<\/span>, <span class=\"tk-num\">1<\/span>))", "typed": "", "out": "55.8", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-13.html">← Week 13</a><a class="pill" href="week-15.html">Week 15 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

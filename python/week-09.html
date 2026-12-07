@@ -23,7 +23,7 @@
   <p><code>input()</code> <b>always gives you text</b>, even when the user types 500. So wrap it: <code>float(input("Price: "))</code>. <code>input</code> runs first, then <code>float</code> converts the text to a number.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -186,6 +186,25 @@ He said &quot;paid&quot;</pre></div></div></details>
     <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li><code>input("Prompt: ")</code> waits for the user and <b>always returns text (str)</b>.</li><li>Convert before doing maths: <code>int(input(...))</code> for whole numbers, <code>float(input(...))</code> for amounts. input goes <b>inside</b>.</li><li>If you forget to convert, <code>"100" + 50</code> is a TypeError and <code>"3" * 2</code> gives 33.</li><li><code>int("12.5")</code> is a <b>ValueError</b>, so use <code>float()</code> for decimals.</li><li><code>\n</code> new line · <code>\t</code> tab (lines up columns) · <code>\"</code> a quote inside a string.</li><li>Break-even units = fixed costs ÷ (price − variable cost). The bracket is the contribution margin.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">float(input(&quot;Price: &quot;))</code></td><td>ask for an amount</td><td>–</td></tr><tr><td><code class="c">int(&quot;4&quot;) * 250</code></td><td>convert, then calculate</td><td><code class="r">1000</code></td></tr><tr><td><code class="c">&quot;3&quot; * 2</code></td><td>forgot to convert</td><td><code class="r">33</code></td></tr><tr><td><code class="c">&quot;100&quot; + 50</code></td><td>forgot to convert</td><td><code class="r">TypeError</code></td></tr><tr><td><code class="c">int(&quot;12.5&quot;)</code></td><td>int can't read decimals</td><td><code class="r">ValueError</code></td></tr><tr><td><code class="c">60000 / (150 - 90)</code></td><td>break-even units</td><td><code class="r">1000.0</code></td></tr></tbody></table></div></div></div>
     <a class="sum-all" href="summary.html#week-9">All weeks' summaries on one page →</a>
   </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-9">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-9">[{"id": "9-1", "w": 9, "f": "What type does <code>input()<\/code> always return?", "b": "<b>str<\/b> (text), even if the user types digits.", "code": "", "typed": "", "out": "", "err": false}, {"id": "9-2", "w": 9, "f": "Read a price with decimals from the user?", "b": "<code>price = float(input(\"Price: \"))<\/code>. input runs first, then float converts the text.", "code": "", "typed": "", "out": "", "err": false}, {"id": "9-3", "w": 9, "f": "Read a whole-number quantity?", "b": "<code>qty = int(input(\"Qty: \"))<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "9-4", "w": 9, "f": "The user types 3. What's printed after the prompt?", "b": "x is the text \"3\", and text × 2 repeats it.", "code": "x = <span class=\"tk-bi\">input<\/span>(<span class=\"tk-str\">&quot;Qty: &quot;<\/span>)\n<span class=\"tk-bi\">print<\/span>(x * <span class=\"tk-num\">2<\/span>)", "typed": "User types: 3", "out": "Qty: 3\n33", "err": false}, {"id": "9-5", "w": 9, "f": "Which error?", "b": "int() can't read a decimal from text. Use float().", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">int<\/span>(<span class=\"tk-str\">&quot;12.5&quot;<\/span>))", "typed": "", "out": "Python stops with a ValueError", "err": true}, {"id": "9-6", "w": 9, "f": "What does <code>\\n<\/code> do?", "b": "Starts a new line inside a string.", "code": "", "typed": "", "out": "", "err": false}, {"id": "9-7", "w": 9, "f": "What does <code>\\t<\/code> do?", "b": "Adds a tab, which lines up columns.", "code": "", "typed": "", "out": "", "err": false}, {"id": "9-8", "w": 9, "f": "Which error?", "b": "The input is text, and text + number doesn't work.", "code": "amount = <span class=\"tk-bi\">input<\/span>(<span class=\"tk-str\">&quot;Amount: &quot;<\/span>)\n<span class=\"tk-bi\">print<\/span>(amount + <span class=\"tk-num\">50<\/span>)", "typed": "User types: 100", "out": "Python stops with a TypeError", "err": true}, {"id": "9-9", "w": 9, "f": "Break-even units formula?", "b": "Fixed costs ÷ (selling price − variable cost per unit)", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">60000<\/span> / (<span class=\"tk-num\">150<\/span> - <span class=\"tk-num\">90<\/span>))", "typed": "", "out": "1000.0", "err": false}, {"id": "9-10", "w": 9, "f": "What is the <b>contribution margin<\/b>?", "b": "Selling price − variable cost per unit: what each unit contributes towards the fixed costs.", "code": "", "typed": "", "out": "", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-08.html">← Week 8</a><a class="pill" href="week-10.html">Week 10 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

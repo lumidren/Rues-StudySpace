@@ -23,7 +23,7 @@
   <p><code>def</code> <b>builds</b> a tool but doesn't use it, and <b>calling it</b> by name runs it. <code>return</code> <b>hands the answer back</b> so you can keep using it, while <code>print</code> only shows it. A function with no return gives back <b>None</b>.</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -248,6 +248,25 @@ result = add_fee(<span class="tk-num">100</span>)
     <span class="tk-kw">return</span> basic - deductions</code></pre></div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">add_vat(1000)</code></td><td>uses the default 0.14</td><td><code class="r">1140.0</code></td></tr><tr><td><code class="c">add_vat(1000, 0.05)</code></td><td>overrides the default</td><td><code class="r">1050.0</code></td></tr><tr><td><code class="c">net_salary(8000, 500)</code></td><td>values in order</td><td><code class="r">7500</code></td></tr><tr><td><code class="c">net_salary(500, 8000)</code></td><td>wrong order</td><td><code class="r">-7500</code></td></tr><tr><td><code class="c">add_vat(net_salary(1500, 500))</code></td><td>one call inside another</td><td><code class="r">1140.0</code></td></tr></tbody></table></div></div></div>
     <a class="sum-all" href="summary.html#week-13">All weeks' summaries on one page →</a>
   </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-13">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-13">[{"id": "13-1", "w": 13, "f": "Which keyword defines a function?", "b": "<code>def<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "13-2", "w": 13, "f": "Does defining a function run it?", "b": "No. It only runs when you <b>call<\/b> it by name, e.g. <code>add_vat(1000)<\/code>.", "code": "", "typed": "", "out": "", "err": false}, {"id": "13-3", "w": 13, "f": "<code>print<\/code> vs <code>return<\/code>?", "b": "print only <b>shows<\/b> a value. return <b>hands it back<\/b> so you can store it and keep calculating.", "code": "", "typed": "", "out": "", "err": false}, {"id": "13-4", "w": 13, "f": "What does a function with no <code>return<\/code> give back?", "b": "<code>None<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "13-5", "w": 13, "f": "What is a <b>parameter<\/b>?", "b": "An input the function needs, named in the brackets: <code>def net_salary(basic, deductions):<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "13-6", "w": 13, "f": "What does this print?", "b": "Values go into the parameters in order.", "code": "<span class=\"tk-kw\">def<\/span> net(basic, deductions):\n    <span class=\"tk-kw\">return<\/span> basic - deductions\n<span class=\"tk-bi\">print<\/span>(net(<span class=\"tk-num\">8000<\/span>, <span class=\"tk-num\">500<\/span>))", "typed": "", "out": "7500", "err": false}, {"id": "13-7", "w": 13, "f": "What does this print?", "b": "No rate is passed, so the default 0.14 is used.", "code": "<span class=\"tk-kw\">def<\/span> add_vat(price, rate=<span class=\"tk-num\">0.14<\/span>):\n    <span class=\"tk-kw\">return<\/span> <span class=\"tk-bi\">round<\/span>(price * (<span class=\"tk-num\">1<\/span> + rate), <span class=\"tk-num\">2<\/span>)\n<span class=\"tk-bi\">print<\/span>(add_vat(<span class=\"tk-num\">1000<\/span>))", "typed": "", "out": "1140.0", "err": false}, {"id": "13-8", "w": 13, "f": "What does this print?", "b": "show prints 7 but returns nothing, so r is None.", "code": "<span class=\"tk-kw\">def<\/span> show(x):\n    <span class=\"tk-bi\">print<\/span>(x)\nr = show(<span class=\"tk-num\">7<\/span>)\n<span class=\"tk-bi\">print<\/span>(r)", "typed": "", "out": "7\nNone", "err": false}, {"id": "13-9", "w": 13, "f": "What does this print?", "b": "The inner call runs first: 10, then 20.", "code": "<span class=\"tk-kw\">def<\/span> double(x):\n    <span class=\"tk-kw\">return<\/span> x * <span class=\"tk-num\">2<\/span>\n<span class=\"tk-bi\">print<\/span>(double(double(<span class=\"tk-num\">5<\/span>)))", "typed": "", "out": "20", "err": false}, {"id": "13-10", "w": 13, "f": "Why use functions?", "b": "Write once, reuse many times, fix in one place, like an Excel formula dragged down.", "code": "", "typed": "", "out": "", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-12.html">← Week 12</a><a class="pill" href="week-14.html">Week 14 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>

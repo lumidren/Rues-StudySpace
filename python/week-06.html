@@ -23,7 +23,7 @@
   <p>A variable is a <b>labelled box</b>. <code>=</code> means <b>put the right side into the box on the left</b>; it doesn't mean equals. Every value has a type: <b>int</b> (whole number), <b>float</b> (decimal), <b>str</b> (text) or <b>bool</b> (True/False).</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>5</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
 </div>
 <section id="explain">
   <h2 class="part"><span>①</span> Explanation</h2>
@@ -187,6 +187,25 @@ profit = sales - costs
     <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>A <b>variable</b> is a labelled box. <code>=</code> means <b>store the right side in the box on the left</b>; it doesn't mean equals.</li><li>Four types: <b>int</b> (whole number), <b>float</b> (decimal point), <b>str</b> (in quotes), <b>bool</b> (True / False).</li><li><code>type(x)</code> shows the type. <code>int()</code>, <code>float()</code> and <code>str()</code> convert. <code>int()</code> <b>chops</b> decimals and doesn't round.</li><li>Names: letters, digits and <code>_</code>. No digit at the start, no spaces, no dashes, no keywords. <b>Case matters.</b></li><li><code>cash = cash + 500</code>: the right side is worked out first, then stored. It's like posting to an account.</li><li>Python reads top to bottom, so using a variable before creating it gives a <b>NameError</b>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">type(45.5)</code></td><td>check the type</td><td><code class="r">&lt;class &#x27;float&#x27;&gt;</code></td></tr><tr><td><code class="c">type(&quot;500&quot;)</code></td><td>quotes make it text</td><td><code class="r">&lt;class &#x27;str&#x27;&gt;</code></td></tr><tr><td><code class="c">int(9.99)</code></td><td>chops the decimals</td><td><code class="r">9</code></td></tr><tr><td><code class="c">float(7)</code></td><td>to a decimal</td><td><code class="r">7.0</code></td></tr><tr><td><code class="c">10 + 5</code></td><td>what x = x + 5 stores when x is 10</td><td><code class="r">15</code></td></tr></tbody></table></div></div></div>
     <a class="sum-all" href="summary.html#week-6">All weeks' summaries on one page →</a>
   </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-6">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-6">[{"id": "6-1", "w": 6, "f": "What is a <b>variable<\/b>?", "b": "A labelled box that stores a value under a name, e.g. <code>revenue = 50000<\/code>.", "code": "", "typed": "", "out": "", "err": false}, {"id": "6-2", "w": 6, "f": "What does <code>=<\/code> mean in Python?", "b": "Store the right side in the variable on the left. It doesn't mean equals (that's <code>==<\/code>).", "code": "", "typed": "", "out": "", "err": false}, {"id": "6-3", "w": 6, "f": "The four basic types?", "b": "<b>int<\/b> whole number · <b>float<\/b> decimal · <b>str<\/b> text in quotes · <b>bool<\/b> True/False", "code": "", "typed": "", "out": "", "err": false}, {"id": "6-4", "w": 6, "f": "What does this print?", "b": "A decimal point makes it a float.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">type<\/span>(<span class=\"tk-num\">45.5<\/span>))", "typed": "", "out": "<class 'float'>", "err": false}, {"id": "6-5", "w": 6, "f": "What type is <code>\"500\"<\/code>?", "b": "<b>str<\/b>. The quotes make it text, even though it's digits.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">type<\/span>(<span class=\"tk-str\">&quot;500&quot;<\/span>))", "typed": "", "out": "<class 'str'>", "err": false}, {"id": "6-6", "w": 6, "f": "What does this print?", "b": "int() chops the decimals and does not round.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">int<\/span>(<span class=\"tk-num\">9.99<\/span>))", "typed": "", "out": "9", "err": false}, {"id": "6-7", "w": 6, "f": "What does this print?", "b": "The right side (10 + 5) is worked out first, then stored back in x.", "code": "x = <span class=\"tk-num\">10<\/span>\nx = x + <span class=\"tk-num\">5<\/span>\n<span class=\"tk-bi\">print<\/span>(x)", "typed": "", "out": "15", "err": false}, {"id": "6-8", "w": 6, "f": "Valid names?<br><code>net_income<\/code>, <code>2025_sales<\/code>, <code>net-income<\/code>", "b": "Only <code>net_income<\/code>. Names can't start with a digit or contain dashes or spaces.", "code": "", "typed": "", "out": "", "err": false}, {"id": "6-9", "w": 6, "f": "Are <code>Revenue<\/code> and <code>revenue<\/code> the same variable?", "b": "No. Python is case-sensitive, so they're two different variables.", "code": "", "typed": "", "out": "", "err": false}, {"id": "6-10", "w": 6, "f": "Which error?", "b": "Python reads top to bottom, and units doesn't exist yet.", "code": "total = <span class=\"tk-num\">5<\/span> * units\nunits = <span class=\"tk-num\">1000<\/span>", "typed": "", "out": "Python stops with a NameError", "err": true}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
 </section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-05.html">← Week 5</a><a class="pill" href="week-07.html">Week 7 →</a></div></nav></div>
 <footer class="site-footer">
   <div class="footer-divider"></div>
