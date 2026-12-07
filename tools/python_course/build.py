@@ -90,6 +90,19 @@ def check_week(w):
         if p.get("verify"):
             # hidden check of an answer written by hand on the page
             expect(where + " (hidden check)", p["verify"], (), p.get("verify_out"), p.get("verify_err"))
+    summ = w["summary"]
+    for code, _meaning, result in summ["cheat"]:
+        if result is None:
+            continue
+        env = {}
+        if summ.get("setup"):
+            exec(summ["setup"], env)
+        try:
+            got = str(eval(code, env))
+        except Exception as exc:  # noqa: BLE001 - an error name is a valid expected result
+            got = type(exc).__name__
+        if got != result:
+            PROBLEMS.append(f"{tag} summary: {code} gives {got!r}, page says {result!r}")
 
 
 # --------------------------------------------------------------------------
@@ -275,6 +288,23 @@ def week_file(n):
     return f"week-{n:02d}.html"
 
 
+def summary_body(w):
+    """The revision summary of one week: key points + code to remember."""
+    s = w["summary"]
+    points = "".join(f"<li>{p}</li>" for p in s["points"])
+    def result_cell(result):
+        return f'<code class="r">{esc(result)}</code>' if result is not None else "–"
+
+    rows = "".join(
+        f'<tr><td><code class="c">{esc(code)}</code></td><td>{meaning}</td><td>{result_cell(result)}</td></tr>'
+        for code, meaning, result in s["cheat"])
+    setup = code_block(s["setup"], "Using these functions") if s.get("setup") else ""
+    return (f'<div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points">{points}</ul></div>'
+            f'<div><div class="sum-lbl">Code to remember</div>{setup}'
+            f'<div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div></div></div>')
+
+
 def render_week(w, prev_w, next_w):
     n = w["n"]
     nav_prev = (f'<a class="pill" href="{week_file(prev_w["n"])}">← Week {prev_w["n"]}</a>'
@@ -296,7 +326,7 @@ def render_week(w, prev_w, next_w):
   <p>{w['big_idea']}</p>
 </div>
 <div class="jump">
-  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>{len(w['quiz'])}</b></a><a href="#paper">③ Try it on paper <b>{len(w['paper'])}</b></a>
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>{len(w['quiz'])}</b></a><a href="#paper">③ Try it on paper <b>{len(w['paper'])}</b></a><a href="#summary">④ Summary</a>
 </div>"""
 
     # ① explanation
@@ -393,8 +423,18 @@ def render_week(w, prev_w, next_w):
   {''.join(ps)}
 </section>"""
 
+    summary = f"""
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    {summary_body(w)}
+    <a class="sum-all" href="summary.html#week-{n}">All weeks' summaries on one page →</a>
+  </div>
+</section>"""
+
     bottom = f'<nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn">{nav_prev}{nav_next}</div></nav>'
-    body = f'<div class="wrap">{topnav}{head}{explain}{questions}{paper}{bottom}</div>'
+    body = f'<div class="wrap">{topnav}{head}{explain}{questions}{paper}{summary}{bottom}</div>'
     return shell(f"Week {n}: {strip_tags(w['title'])} | Python for Accountants", body,
                  f"Week {n} of Python for Accountants explained simply, with questions and on-paper practice.")
 
@@ -432,9 +472,15 @@ def render_index():
     <li><b>① Explanation:</b> the idea in plain words, an everyday comparison, the code and what it prints.</li>
     <li><b>② Questions:</b> multiple choice that marks itself and tells you why. {total_q} in total.</li>
     <li><b>③ Try it on paper:</b> predict outputs, trace variables, write small programs by hand. Print the worksheet if you like. {total_p} in total.</li>
+    <li><b>④ Summary:</b> the whole week on one card (key points plus the code to remember) for quick revision.</li>
   </ol>
   <p class="note">Every code example and output on these pages was run through Python, so what you see is exactly what Python prints. The weekly graded assignments aren't solved here. The practice uses different numbers and problems so you still do your own work.</p>
 </div>
+<a class="card revise" href="summary.html">
+  <span class="rv-icon" aria-hidden="true">📝</span>
+  <span><b>Revision sheet: every week's summary on one page</b>
+  <small>Quick to read the night before, and you can print it.</small></span>
+</a>
 <h2 class="part"><span>Slides 1–93</span> Weeks 5–11</h2>
 <div class="weeks">{''.join(first)}</div>
 <h2 class="part"><span>Slides 94–143</span> Weeks 12–15</h2>
@@ -442,6 +488,33 @@ def render_index():
 </div>"""
     return shell("Python for Accountants | Week-by-week study guide", body,
                  "Week-by-week explanations, self-marking questions and on-paper practice for Python for Accountants.")
+
+
+def render_summary_page():
+    toc = "".join(f'<a href="#week-{w["n"]}">{w["n"]}</a>' for w in WEEKS)
+    blocks = []
+    for w in WEEKS:
+        blocks.append(f"""<section class="card summary sum-week" id="week-{w['n']}">
+  <div class="sum-head"><span class="wk-n sm"><small>Week</small>{w['n']}</span>
+  <div><div class="wk-meta">Lecture {w['lecture']} · slides {w['slides']}</div><h2>{w['title']}</h2>
+  <p class="sum-big">{w['big_idea']}</p></div></div>
+  {summary_body(w)}
+  <a class="sum-all" href="{week_file(w['n'])}">Open Week {w['n']}: explanation, questions, on paper →</a>
+</section>""")
+    body = f"""<div class="wrap">
+<nav class="topnav"><a class="pill home" href="index.html">← All weeks</a><button class="pill" onclick="window.print()">🖨 Print</button></nav>
+<header class="site">
+  <div class="eyebrow">Python for Accountants · Weeks 5–15</div>
+  <h1>Revision Sheet</h1>
+  <div class="sub">Every week summed up: the one big idea, the key points, and the code to remember</div>
+  <div class="rule"></div>
+</header>
+<nav class="sum-toc" aria-label="Jump to week"><span>Week</span>{toc}</nav>
+<p class="sum-tip">Tip: cover the <b>Result</b> column with your hand and say each answer before you look.</p>
+{''.join(blocks)}
+</div>"""
+    return shell("Revision Sheet | Python for Accountants", body,
+                 "Every week of Python for Accountants summed up on one page for quick revision.")
 
 
 def main():
@@ -463,7 +536,10 @@ def main():
         next_w = WEEKS[i + 1] if i + 1 < len(WEEKS) else None
         (OUT / week_file(w["n"])).write_text(render_week(w, prev_w, next_w), encoding="utf-8")
     (OUT / "index.html").write_text(render_index(), encoding="utf-8")
-    print(f"wrote {len(WEEKS) + 1} pages to {OUT}")
+    (OUT / "summary.html").write_text(render_summary_page(), encoding="utf-8")
+    cheats = sum(1 for w in WEEKS for c in w["summary"]["cheat"] if c[2] is not None)
+    print(f"summary results checked: {cheats}")
+    print(f"wrote {len(WEEKS) + 2} pages to {OUT}")
 
 
 if __name__ == "__main__":
