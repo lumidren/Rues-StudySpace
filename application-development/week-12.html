@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 12: Lists &amp; Loops | Rues Space</title>
+<meta name="description" content="Week 12 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-11.html">← Week 11</a><a class="pill" href="week-13.html">Week 13 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 12 · Python Lecture 8 · Slides 93–105</div>
+  <h1>Lists &amp; Loops</h1>
+  <div class="sub">Many values in one variable, and repeating work for every one of them</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>A list holds many values in one box: <code>[1000, 2500, 750]</code>. A <code>for</code> loop runs its indented block <b>once for each item</b>. For a total, <b>start at 0 before the loop, add inside it, print after it</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>Lists: many values in one variable</h3><p class="analogy"><span>Think of it like</span>one column in a spreadsheet. One name, many rows, and row numbers starting at 0.</p><ul><li>Values go inside <code>[ ]</code>, separated by commas.</li><li>Indexing works like strings: <code>[0]</code> is the first item.</li><li><code>len()</code>, <code>sum()</code>, <code>max()</code> and <code>min()</code> work on a list.</li><li><code>.append(x)</code> adds x at the end.</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>invoices = [<span class="tk-num">1000</span>, <span class="tk-num">2500</span>, <span class="tk-num">750</span>, <span class="tk-num">4200</span>]
+<span class="tk-bi">print</span>(invoices[<span class="tk-num">0</span>])
+<span class="tk-bi">print</span>(<span class="tk-bi">len</span>(invoices))
+<span class="tk-bi">print</span>(<span class="tk-bi">sum</span>(invoices))
+invoices.append(<span class="tk-num">1800</span>)
+<span class="tk-bi">print</span>(invoices)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1000
+4
+8450
+[1000, 2500, 750, 4200, 1800]</pre></div></div></article><article class="card sec"><h3><span class="num">2</span>for loops: repeat for each item</h3><p><code>for amount in invoices:</code> means: take the first item and call it <code>amount</code>, run the indented block, then take the next item, and so on until the list runs out. Don't forget the <b>colon</b> and the <b>indent</b>, same as with if.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>invoices = [<span class="tk-num">1000</span>, <span class="tk-num">2500</span>, <span class="tk-num">750</span>]
+
+<span class="tk-kw">for</span> amount <span class="tk-kw">in</span> invoices:
+    vat = amount * <span class="tk-num">0.14</span>
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{amount}</span>: VAT <span class="ph">{vat:.2f}</span>&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1000: VAT 140.00
+2500: VAT 350.00
+750: VAT 105.00</pre></div></div><p class="say"><span>Say it like this</span>“A for loop is drag-the-formula-down in Excel: same steps, once per row.”</p></article><article class="card sec"><h3><span class="num">3</span>Running totals (accumulators)</h3><p class="analogy"><span>Think of it like</span>a calculator tape. Clear it to 0 first, add each figure as you go, and read the total at the end.</p><ol><li><b>Before</b> the loop: <code>total = 0</code></li><li><b>Inside</b> the loop: <code>total += e</code></li><li><b>After</b> the loop (not indented): <code>print(total)</code></li></ol><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>expenses = [<span class="tk-num">3200</span>, <span class="tk-num">1500</span>, <span class="tk-num">870</span>, <span class="tk-num">2430</span>]
+total = <span class="tk-num">0</span>
+
+<span class="tk-kw">for</span> e <span class="tk-kw">in</span> expenses:
+    total += e
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Total expenses:&quot;</span>, total)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Total expenses: 8000</pre></div></div></article><article class="card sec"><h3><span class="num">4</span>Loops + if: flag large invoices</h3><p>Put an <code>if</code> inside the loop to check every item. Add a counter to see how many matched. This is a typical audit task: find the unusual transactions.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>invoices = [<span class="tk-num">1000</span>, <span class="tk-num">2500</span>, <span class="tk-num">750</span>, <span class="tk-num">4200</span>]
+count = <span class="tk-num">0</span>
+
+<span class="tk-kw">for</span> amount <span class="tk-kw">in</span> invoices:
+    <span class="tk-kw">if</span> amount &gt; <span class="tk-num">2000</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Review:&quot;</span>, amount)
+        count += <span class="tk-num">1</span>
+
+<span class="tk-bi">print</span>(count, <span class="tk-str">&quot;invoices need review&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Review: 2500
+Review: 4200
+2 invoices need review</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>range(): loop a set number of times</h3><p><code>range(1, 4)</code> gives 1, 2, 3, because the <b>end number isn't included</b> (same idea as slicing). To count from 1 to n, use <code>range(1, n + 1)</code>. That's handy for years, months and periods.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">for</span> year <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-num">1</span>, <span class="tk-num">4</span>):
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Year&quot;</span>, year)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Year 1
+Year 2
+Year 3</pre></div></div></article><article class="card sec"><h3><span class="num">6</span>while loops: repeat until…</h3><p>A <code>while</code> loop repeats <b>as long as its condition is True</b>. Use it when you don't know in advance how many repeats you need. Something inside the loop <b>must change</b> the condition, or the loop runs forever.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>balance = <span class="tk-num">10000</span>
+years = <span class="tk-num">0</span>
+
+<span class="tk-kw">while</span> balance &lt; <span class="tk-num">20000</span>:
+    balance = balance * <span class="tk-num">1.10</span>
+    years += <span class="tk-num">1</span>
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Years to double:&quot;</span>, years)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">Years to double: 8</pre></div></div></article><article class="card sec"><h3><span class="num">7</span>Worked example: a depreciation schedule</h3><p>A machine costs 50,000 EGP, with 5,000 salvage value and a 5-year life. Straight-line depreciation = (cost − salvage) ÷ life = 9,000 a year. Print each year's depreciation and book value.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>cost = <span class="tk-num">50000</span>
+salvage = <span class="tk-num">5000</span>
+life = <span class="tk-num">5</span>
+
+dep = (cost - salvage) / life
+book_value = cost
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Year: depreciation | book value&quot;</span>)
+<span class="tk-kw">for</span> year <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-num">1</span>, life + <span class="tk-num">1</span>):
+    book_value -= dep
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;Year <span class="ph">{year}</span>: <span class="ph">{dep:,.0f}</span> | <span class="ph">{book_value:,.0f}</span>&quot;</span>)</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Year: depreciation | book value
+Year 1: 9,000 | 41,000
+Year 2: 9,000 | 32,000
+Year 3: 9,000 | 23,000
+Year 4: 9,000 | 14,000
+Year 5: 9,000 | 5,000</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li><code>prices[0]</code> is the <b>first</b> item, and <code>prices[len(prices)]</code> is an error (IndexError).</li><li><code>range(1, 4)</code> stops at 3. <code>range(3)</code> is 0, 1, 2.</li><li>Putting <code>total = 0</code> <b>inside</b> the loop resets it every time, so you only get the last item.</li><li>An indented print inside the loop runs once per item. Unindent it to print once at the end.</li><li>If nothing inside a <code>while</code> changes the condition, it never stops.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 9 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>prices = [<span class="tk-num">50</span>, <span class="tk-num">80</span>, <span class="tk-num">90</span>]
+<span class="tk-bi">print</span>(prices[<span class="tk-num">0</span>])</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>80</span></button><button class="opt" data-ok="1"><b>B</b><span>50</span></button><button class="opt" data-ok="0"><b>C</b><span>90</span></button><button class="opt" data-ok="0"><b>D</b><span>Error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The first item is at index 0.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">Which numbers does <code>range(1, 4)</code> produce?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1, 2, 3, 4</span></button><button class="opt" data-ok="0"><b>B</b><span>0, 1, 2, 3</span></button><button class="opt" data-ok="1"><b>C</b><span>1, 2, 3</span></button><button class="opt" data-ok="0"><b>D</b><span>4</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> It starts at 1 and stops before 4.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>total = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> x <span class="tk-kw">in</span> [<span class="tk-num">10</span>, <span class="tk-num">20</span>, <span class="tk-num">30</span>]:
+    total += x
+<span class="tk-bi">print</span>(total)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>30</span></button><button class="opt" data-ok="1"><b>B</b><span>60</span></button><button class="opt" data-ok="0"><b>C</b><span>10 20 30</span></button><button class="opt" data-ok="0"><b>D</b><span>0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 0 + 10 + 20 + 30 = 60, printed once after the loop.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What appears on the screen?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>total = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> x <span class="tk-kw">in</span> [<span class="tk-num">10</span>, <span class="tk-num">20</span>, <span class="tk-num">30</span>]:
+    total += x
+    <span class="tk-bi">print</span>(total)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>60 only</span></button><button class="opt" data-ok="1"><b>B</b><span>10, 30, 60 on three lines</span></button><button class="opt" data-ok="0"><b>C</b><span>10, 20, 30 on three lines</span></button><button class="opt" data-ok="0"><b>D</b><span>0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The print is indented, so it runs inside the loop and shows the running total each time.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">len</span>([<span class="tk-num">5</span>, <span class="tk-num">10</span>, <span class="tk-num">15</span>, <span class="tk-num">20</span>]))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>4</span></button><button class="opt" data-ok="0"><b>B</b><span>20</span></button><button class="opt" data-ok="0"><b>C</b><span>50</span></button><button class="opt" data-ok="0"><b>D</b><span>3</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> len counts the items, not their sum.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>amounts = [<span class="tk-num">1200</span>, <span class="tk-num">300</span>, <span class="tk-num">4500</span>, <span class="tk-num">800</span>]
+count = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> a <span class="tk-kw">in</span> amounts:
+    <span class="tk-kw">if</span> a &gt;= <span class="tk-num">800</span>:
+        count += <span class="tk-num">1</span>
+<span class="tk-bi">print</span>(count)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>2</span></button><button class="opt" data-ok="1"><b>B</b><span>3</span></button><button class="opt" data-ok="0"><b>C</b><span>4</span></button><button class="opt" data-ok="0"><b>D</b><span>1</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 1200, 4500 and 800 (≥ includes 800) match.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>n = <span class="tk-num">1</span>
+<span class="tk-kw">while</span> n &lt; <span class="tk-num">20</span>:
+    n = n * <span class="tk-num">3</span>
+<span class="tk-bi">print</span>(n)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>9</span></button><button class="opt" data-ok="0"><b>B</b><span>20</span></button><button class="opt" data-ok="1"><b>C</b><span>27</span></button><button class="opt" data-ok="0"><b>D</b><span>18</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 1 → 3 → 9 → 27. At 27 the condition 27 < 20 is False and the loop stops.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>expenses = [<span class="tk-num">3200</span>, <span class="tk-num">1500</span>, <span class="tk-num">870</span>, <span class="tk-num">2430</span>]
+<span class="tk-bi">print</span>(<span class="tk-bi">sum</span>(expenses) / <span class="tk-bi">len</span>(expenses))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>8000</span></button><button class="opt" data-ok="1"><b>B</b><span>2000.0</span></button><button class="opt" data-ok="0"><b>C</b><span>2000</span></button><button class="opt" data-ok="0"><b>D</b><span>4</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 8000 ÷ 4 = 2000.0 (a float, because of /). That's the average.</div>
+</div><div class="q card" data-q="9">
+  <div class="q-head"><span class="qn">Q9</span><div class="q-text">Where does <code>invoices.append(500)</code> put 500?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>At the start</span></button><button class="opt" data-ok="1"><b>B</b><span>At the end</span></button><button class="opt" data-ok="0"><b>C</b><span>In sorted position</span></button><button class="opt" data-ok="0"><b>D</b><span>It replaces the last item</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> append always adds to the end.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-trace">Trace it by hand</span></div>
+  <div class="p-text">Make a trace table with columns <b>s</b> and <b>total</b>, one row per loop turn. Then write the output.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>sales = [<span class="tk-num">1200</span>, <span class="tk-num">800</span>, <span class="tk-num">1500</span>, <span class="tk-num">500</span>]
+total = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> s <span class="tk-kw">in</span> sales:
+    total += s
+<span class="tk-bi">print</span>(total)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Turn</th><th>s</th><th>total after the turn</th></tr></thead><tbody><tr><td>1</td><td>1200</td><td>1200</td></tr><tr><td>2</td><td>800</td><td>2000</td></tr><tr><td>3</td><td>1500</td><td>3500</td></tr><tr><td>4</td><td>500</td><td>4000</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">4000</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Write everything this prints.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>expenses = [<span class="tk-num">450</span>, <span class="tk-num">2200</span>, <span class="tk-num">120</span>, <span class="tk-num">5600</span>, <span class="tk-num">980</span>]
+flagged = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> e <span class="tk-kw">in</span> expenses:
+    <span class="tk-kw">if</span> e &gt; <span class="tk-num">1000</span>:
+        <span class="tk-bi">print</span>(<span class="tk-str">&quot;Check&quot;</span>, e)
+        flagged += <span class="tk-num">1</span>
+<span class="tk-bi">print</span>(flagged, <span class="tk-str">&quot;flagged&quot;</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">Check 2200
+Check 5600
+2 flagged</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-trace">Trace it by hand</span></div>
+  <div class="p-text">Trace <code>balance</code> and <code>years</code> on every turn of the while loop. When does it stop?</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>balance = <span class="tk-num">1000</span>
+years = <span class="tk-num">0</span>
+<span class="tk-kw">while</span> balance &lt; <span class="tk-num">1500</span>:
+    balance = balance * <span class="tk-num">1.2</span>
+    years += <span class="tk-num">1</span>
+<span class="tk-bi">print</span>(years, <span class="tk-bi">round</span>(balance, <span class="tk-num">2</span>))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Check</th><th>balance < 1500?</th><th>balance after</th><th>years after</th></tr></thead><tbody><tr><td>1</td><td>1000 → True</td><td>1200</td><td>1</td></tr><tr><td>2</td><td>1200 → True</td><td>1440</td><td>2</td></tr><tr><td>3</td><td>1440 → True</td><td>1728</td><td>3</td></tr><tr><td>4</td><td>1728 → False, stop</td><td>–</td><td>–</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">3 1728.0</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">A customer owes <b>10,000 EGP</b> and pays <b>1,800</b> a month. Write a <code>while</code> loop that counts the months until the debt is paid off, then prints the months and how much was overpaid in the last month.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>By hand: 6 payments × 1,800 = 10,800, which is 800 more than the 10,000 owed.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>debt = <span class="tk-num">10000</span>
+months = <span class="tk-num">0</span>
+<span class="tk-kw">while</span> debt &gt; <span class="tk-num">0</span>:
+    debt -= <span class="tk-num">1800</span>
+    months += <span class="tk-num">1</span>
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Months:&quot;</span>, months)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Overpaid in last month:&quot;</span>, -debt)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Months: 6
+Overpaid in last month: 800</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Predict the output.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">for</span> year <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-num">2024</span>, <span class="tk-num">2027</span>):
+    <span class="tk-bi">print</span>(year)
+<span class="tk-bi">print</span>(<span class="tk-bi">len</span>([<span class="tk-num">1</span>, <span class="tk-num">2</span>, <span class="tk-num">3</span>]) + <span class="tk-num">1</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>2027 isn't included. The last line runs once, after the loop.</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">2024
+2025
+2026
+4</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">6</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">This should print 600 but prints 300. Why? Fix it.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>amounts = [<span class="tk-num">100</span>, <span class="tk-num">200</span>, <span class="tk-num">300</span>]
+<span class="tk-kw">for</span> a <span class="tk-kw">in</span> amounts:
+    total = <span class="tk-num">0</span>
+    total += a
+<span class="tk-bi">print</span>(total)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p><code>total = 0</code> is inside the loop, so it's reset on every turn and only the last amount survives. Move it <b>above</b> the loop.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>amounts = [<span class="tk-num">100</span>, <span class="tk-num">200</span>, <span class="tk-num">300</span>]
+total = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> a <span class="tk-kw">in</span> amounts:
+    total += a
+<span class="tk-bi">print</span>(total)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">600</pre></div></div></details>
+</div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>A <b>list</b> <code>[a, b, c]</code> keeps many values in one variable. Index 0 is the first. <code>len sum max min</code> work on it, and <code>.append()</code> adds to the end.</li><li><code>for x in list:</code> runs the indented block <b>once per item</b>.</li><li>Running total: <code>total = 0</code> <b>before</b>, <code>total += x</code> <b>inside</b>, print <b>after</b> the loop.</li><li>Loop + if + counter is the way to flag or count the items that match a rule.</li><li><code>range(a, b)</code> stops <b>before</b> b, so use <code>range(1, n + 1)</code> to count 1…n.</li><li><code>while condition:</code> repeats while True, and something inside must change or it never stops.</li><li>Straight-line depreciation = (cost − salvage) ÷ life.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">[50, 80, 90][0]</code></td><td>first item</td><td><code class="r">50</code></td></tr><tr><td><code class="c">len([1000, 2500, 750])</code></td><td>how many items</td><td><code class="r">3</code></td></tr><tr><td><code class="c">sum([3200, 1500, 870, 2430])</code></td><td>total</td><td><code class="r">8000</code></td></tr><tr><td><code class="c">sum([3200, 1500, 870, 2430]) / 4</code></td><td>average</td><td><code class="r">2000.0</code></td></tr><tr><td><code class="c">list(range(1, 4))</code></td><td>1 up to 3</td><td><code class="r">[1, 2, 3]</code></td></tr><tr><td><code class="c">list(range(3))</code></td><td>starts at 0</td><td><code class="r">[0, 1, 2]</code></td></tr><tr><td><code class="c">(50000 - 5000) / 5</code></td><td>yearly depreciation</td><td><code class="r">9000.0</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-12">All weeks' summaries on one page →</a>
+  </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-12">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-12">[{"id": "12-1", "w": 12, "f": "How do you write a list?", "b": "Values inside <code>[ ]<\/code>, separated by commas.", "code": "invoices = [<span class=\"tk-num\">1000<\/span>, <span class=\"tk-num\">2500<\/span>, <span class=\"tk-num\">750<\/span>]\n<span class=\"tk-bi\">print<\/span>(invoices[<span class=\"tk-num\">0<\/span>], <span class=\"tk-bi\">len<\/span>(invoices))", "typed": "", "out": "1000 3", "err": false}, {"id": "12-2", "w": 12, "f": "Add an item to the end of a list?", "b": "<code>.append(x)<\/code>", "code": "a = [<span class=\"tk-num\">1<\/span>, <span class=\"tk-num\">2<\/span>]\na.append(<span class=\"tk-num\">3<\/span>)\n<span class=\"tk-bi\">print<\/span>(a)", "typed": "", "out": "[1, 2, 3]", "err": false}, {"id": "12-3", "w": 12, "f": "What does a <code>for<\/code> loop do?", "b": "Runs its indented block once for each item, with the loop variable taking each value in turn.", "code": "", "typed": "", "out": "", "err": false}, {"id": "12-4", "w": 12, "f": "The three steps of a running total?", "b": "<code>total = 0<\/code> <b>before<\/b> the loop → <code>total += x<\/code> <b>inside<\/b> → print <b>after<\/b>.", "code": "", "typed": "", "out": "", "err": false}, {"id": "12-5", "w": 12, "f": "What does this print?", "b": "0 + 10 + 20 + 30, printed once after the loop.", "code": "total = <span class=\"tk-num\">0<\/span>\n<span class=\"tk-kw\">for<\/span> x <span class=\"tk-kw\">in<\/span> [<span class=\"tk-num\">10<\/span>, <span class=\"tk-num\">20<\/span>, <span class=\"tk-num\">30<\/span>]:\n    total += x\n<span class=\"tk-bi\">print<\/span>(total)", "typed": "", "out": "60", "err": false}, {"id": "12-6", "w": 12, "f": "What does <code>range(1, 4)<\/code> give?", "b": "1, 2, 3. The end number is not included.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">list<\/span>(<span class=\"tk-bi\">range<\/span>(<span class=\"tk-num\">1<\/span>, <span class=\"tk-num\">4<\/span>)))", "typed": "", "out": "[1, 2, 3]", "err": false}, {"id": "12-7", "w": 12, "f": "Count from 1 to n?", "b": "<code>range(1, n + 1)<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "12-8", "w": 12, "f": "What does a <code>while<\/code> loop do?", "b": "Repeats as long as its condition is True. Something inside must change, or it never stops.", "code": "", "typed": "", "out": "", "err": false}, {"id": "12-9", "w": 12, "f": "What does this print?", "b": "1 → 3 → 9 → 27, and then 27 < 20 is False.", "code": "n = <span class=\"tk-num\">1<\/span>\n<span class=\"tk-kw\">while<\/span> n &lt; <span class=\"tk-num\">20<\/span>:\n    n = n * <span class=\"tk-num\">3<\/span>\n<span class=\"tk-bi\">print<\/span>(n)", "typed": "", "out": "27", "err": false}, {"id": "12-10", "w": 12, "f": "Straight-line depreciation per year?", "b": "(cost − salvage) ÷ useful life", "code": "<span class=\"tk-bi\">print<\/span>((<span class=\"tk-num\">50000<\/span> - <span class=\"tk-num\">5000<\/span>) / <span class=\"tk-num\">5<\/span>)", "typed": "", "out": "9000.0", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-11.html">← Week 11</a><a class="pill" href="week-13.html">Week 13 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Rues Space · Application Development · Python for Accountants</div>
+</footer>
+<script src="../study.js"></script>
+</body>
+</html>

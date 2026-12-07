@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 15: Putting It All Together | Rues Space</title>
+<meta name="description" content="Week 15 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-14.html">← Week 14</a><span></span></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 15 · Python Lecture 11 · Slides 132–143</div>
+  <h1>Putting It All Together</h1>
+  <div class="sub">Course review, reading error messages, and a mini payroll system</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p>When something breaks, <b>read the last line of the error first</b>: it names the problem and the line. A real tool is just the pieces combined: <b>function + list + loop + if + running total + f-string</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>8</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>10</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>What you can do now</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Week</th><th>Skill</th><th>Key code</th></tr></thead><tbody><tr><td>5</td><td>write and run a program</td><td><code>print()</code>, <code>#</code></td></tr><tr><td>6</td><td>store values</td><td><code>x = 5</code>, <code>type()</code></td></tr><tr><td>7</td><td>do financial maths</td><td><code>// % ** round()</code></td></tr><tr><td>8</td><td>format text and money</td><td><code>f"{x:,.2f}"</code>, <code>[0:3]</code></td></tr><tr><td>9</td><td>ask the user</td><td><code>float(input())</code></td></tr><tr><td>10</td><td>make decisions</td><td><code>if / else</code>, <code>and or not</code></td></tr><tr><td>11</td><td>handle many cases</td><td><code>elif</code>, nested if</td></tr><tr><td>12</td><td>loop over data</td><td><code>for</code>, <code>while</code>, <code>range()</code></td></tr><tr><td>13</td><td>reusable tools</td><td><code>def</code>, <code>return</code></td></tr><tr><td>14</td><td>charts for reports</td><td><code>plt.plot / bar / pie</code></td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">2</span>Reading error messages</h3><p class="analogy"><span>Think of it like</span>an audit finding. It tells you <b>what</b> is wrong and <b>where</b>. Read the conclusion (the last line) first.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Error</th><th>Usual cause</th><th>How to fix it</th></tr></thead><tbody><tr><td>SyntaxError</td><td>missing colon, quote or bracket</td><td>check the end of the line</td></tr><tr><td>IndentationError</td><td>code inside if / for / def not indented</td><td>indent with 4 spaces</td></tr><tr><td>NameError</td><td>variable misspelt or used before it exists</td><td>check spelling and order</td></tr><tr><td>TypeError</td><td>mixing text and numbers: <code>"100" + 50</code></td><td>convert with int() or float()</td></tr><tr><td>ZeroDivisionError</td><td>dividing by zero</td><td>check the value with if first</td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">3</span>An error you can prevent</h3><p>Dividing by a count that might be 0 crashes the program. Guard it with an <code>if</code>:</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>units_sold = <span class="tk-num">0</span>
+total_cost = <span class="tk-num">4500</span>
+<span class="tk-kw">if</span> units_sold &gt; <span class="tk-num">0</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;Cost per unit:&quot;</span>, total_cost / units_sold)
+<span class="tk-kw">else</span>:
+    <span class="tk-bi">print</span>(<span class="tk-str">&quot;No units sold: cannot compute cost per unit&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">No units sold: cannot compute cost per unit</pre></div></div></article><article class="card sec"><h3><span class="num">4</span>Two lists, one loop: range(len())</h3><p>When two lists line up (names and salaries), loop over the <b>positions</b> 0, 1, 2 and read both lists at the same position. <code>len(employees)</code> is 3, so <code>range(3)</code> gives 0, 1, 2.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>employees = [<span class="tk-str">&quot;Mona&quot;</span>, <span class="tk-str">&quot;Omar&quot;</span>, <span class="tk-str">&quot;Laila&quot;</span>]
+salaries = [<span class="tk-num">12000</span>, <span class="tk-num">8500</span>, <span class="tk-num">15000</span>]
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(employees)):
+    <span class="tk-bi">print</span>(i, employees[i], salaries[i])</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">0 Mona 12000
+1 Omar 8500
+2 Laila 15000</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>Mini project: a payroll system</h3><p>Everything together: a function for net pay (with a default tax rate), two lists, a loop, a running total and f-strings.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-kw">def</span> net_pay(gross, tax_rate=<span class="tk-num">0.10</span>):
+    tax = gross * tax_rate
+    <span class="tk-kw">return</span> gross - tax
+
+employees = [<span class="tk-str">&quot;Mona&quot;</span>, <span class="tk-str">&quot;Omar&quot;</span>, <span class="tk-str">&quot;Laila&quot;</span>]
+salaries = [<span class="tk-num">12000</span>, <span class="tk-num">8500</span>, <span class="tk-num">15000</span>]
+total = <span class="tk-num">0</span>
+
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(employees)):
+    net = net_pay(salaries[i])
+    total += net
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{employees[i]}</span>: <span class="ph">{net:,.2f}</span> EGP&quot;</span>)
+
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Total payroll: <span class="ph">{total:,.2f}</span> EGP&quot;</span>)</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Mona: 10,800.00 EGP
+Omar: 7,650.00 EGP
+Laila: 13,500.00 EGP
+Total payroll: 31,950.00 EGP</pre></details></div><p class="say"><span>Say it like this</span>“It's the same recipe as Week 5, just with better tools for each step.”</p></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li><code>"100" * 2</code> is <b>100100</b>, because text is repeated, not doubled.</li><li>Don't panic at a long error. Read the <b>last line</b> and the line number.</li><li>IndentationError and SyntaxError usually point at the line <i>after</i> the real mistake, so check the line above too.</li><li>A function only runs when it is <b>called</b>.</li><li>Practise: twenty minutes of coding a week keeps the skill alive (Colab, W3Schools, docs.python.org).</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 8 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>x = <span class="tk-str">&quot;100&quot;</span>
+<span class="tk-bi">print</span>(x * <span class="tk-num">2</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>200</span></button><button class="opt" data-ok="1"><b>B</b><span>100100</span></button><button class="opt" data-ok="0"><b>C</b><span>Error</span></button><button class="opt" data-ok="0"><b>D</b><span>"200"</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> x is text, so * 2 repeats it.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>sales = [<span class="tk-num">400</span>, <span class="tk-num">900</span>, <span class="tk-num">1500</span>]
+count = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> s <span class="tk-kw">in</span> sales:
+    <span class="tk-kw">if</span> s &gt; <span class="tk-num">800</span>:
+        count += <span class="tk-num">1</span>
+<span class="tk-bi">print</span>(count)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1</span></button><button class="opt" data-ok="1"><b>B</b><span>2</span></button><button class="opt" data-ok="0"><b>C</b><span>3</span></button><button class="opt" data-ok="0"><b>D</b><span>0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 900 and 1500 are above 800.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">Which error does this line cause?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">if</span> total &gt; <span class="tk-num">500</span> <span class="tk-bi">print</span>(<span class="tk-str">&quot;ok&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>NameError</span></button><button class="opt" data-ok="0"><b>B</b><span>TypeError</span></button><button class="opt" data-ok="1"><b>C</b><span>SyntaxError</span></button><button class="opt" data-ok="0"><b>D</b><span>ZeroDivisionError</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The colon is missing, which breaks Python's grammar rules. Python spots this before it even looks for <code>total</code>.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">Which statement about functions is TRUE?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>A function runs as soon as it is defined</span></button><button class="opt" data-ok="0"><b>B</b><span>Every function must have exactly one parameter</span></button><button class="opt" data-ok="1"><b>C</b><span>A function runs only when it is called</span></button><button class="opt" data-ok="0"><b>D</b><span>Functions cannot use if statements</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> def only creates the function, and calling it runs it.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What happens?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">10</span> / <span class="tk-num">0</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>0</span></button><button class="opt" data-ok="0"><b>B</b><span>10</span></button><button class="opt" data-ok="1"><b>C</b><span>ZeroDivisionError</span></button><button class="opt" data-ok="0"><b>D</b><span>TypeError</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Dividing by zero is impossible, so Python stops.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">Which error?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-kw">if</span> <span class="tk-num">5</span> &gt; <span class="tk-num">3</span>:
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;yes&quot;</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>SyntaxError</span></button><button class="opt" data-ok="1"><b>B</b><span>IndentationError</span></button><button class="opt" data-ok="0"><b>C</b><span>NameError</span></button><button class="opt" data-ok="0"><b>D</b><span>No error</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The body of the if isn't indented.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">Which error?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>total = <span class="tk-num">5</span>
+<span class="tk-bi">print</span>(totl)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>NameError</span></button><button class="opt" data-ok="0"><b>B</b><span>TypeError</span></button><button class="opt" data-ok="0"><b>C</b><span>SyntaxError</span></button><button class="opt" data-ok="0"><b>D</b><span>It prints 5</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> totl is a typo, so it's a name Python has never seen.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">With three employees, what does <code>range(len(employees))</code> give?</div></div>
+  
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1, 2, 3</span></button><button class="opt" data-ok="1"><b>B</b><span>0, 1, 2</span></button><button class="opt" data-ok="0"><b>C</b><span>3</span></button><button class="opt" data-ok="0"><b>D</b><span>0, 1, 2, 3</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> len is 3, and range(3) gives 0, 1, 2: exactly the valid positions.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Name the error each line would cause: (a) <code>print("Total: " + 50)</code> (b) <code>for x in [1, 2]</code> (c) <code>print(revnue)</code> (d) <code>avg = 900 / 0</code></div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>Line</th><th>Error</th><th>Why</th></tr></thead><tbody><tr><td>(a)</td><td>TypeError</td><td>text + number</td></tr><tr><td>(b)</td><td>SyntaxError</td><td>missing colon</td></tr><tr><td>(c)</td><td>NameError</td><td>misspelt variable</td></tr><tr><td>(d)</td><td>ZeroDivisionError</td><td>dividing by zero</td></tr></tbody></table></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Mini payroll: predict all three lines.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> net_pay(gross, tax_rate=<span class="tk-num">0.10</span>):
+    <span class="tk-kw">return</span> gross - gross * tax_rate
+
+names = [<span class="tk-str">&quot;Hana&quot;</span>, <span class="tk-str">&quot;Youssef&quot;</span>]
+gross = [<span class="tk-num">9000</span>, <span class="tk-num">14000</span>]
+total = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> i <span class="tk-kw">in</span> <span class="tk-bi">range</span>(<span class="tk-bi">len</span>(names)):
+    net = net_pay(gross[i])
+    total += net
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{names[i]}</span>: <span class="ph">{net:,.2f}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Total: <span class="ph">{total:,.2f}</span>&quot;</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">Hana: 8,100.00
+Youssef: 12,600.00
+Total: 20,700.00</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-trace">Trace it by hand</span></div>
+  <div class="p-text">Trace the loop: for each order write the discount rate chosen and the discount printed.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>orders = [<span class="tk-num">3000</span>, <span class="tk-num">7500</span>, <span class="tk-num">12000</span>]
+<span class="tk-kw">for</span> o <span class="tk-kw">in</span> orders:
+    <span class="tk-kw">if</span> o &gt;= <span class="tk-num">10000</span>:
+        rate = <span class="tk-num">0.10</span>
+    <span class="tk-kw">elif</span> o &gt;= <span class="tk-num">5000</span>:
+        rate = <span class="tk-num">0.05</span>
+    <span class="tk-kw">else</span>:
+        rate = <span class="tk-num">0</span>
+    <span class="tk-bi">print</span>(o, o * rate)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>The first line prints <b>0</b>, not 0.0, because 3000 × 0 is an int times an int.</p></div><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>o</th><th>rate</th><th>printed</th></tr></thead><tbody><tr><td>3000</td><td>0</td><td>3000 0</td></tr><tr><td>7500</td><td>0.05</td><td>7500 375.0</td></tr><tr><td>12000</td><td>0.10</td><td>12000 1200.0</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">3000 0
+7500 375.0
+12000 1200.0</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">Write a function <code>with_vat(amount)</code> that returns the amount plus 14%. Then loop over <code>[1000, 2500, 400]</code>, print each total, and print the grand total, all with 2 decimals.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code><span class="tk-kw">def</span> with_vat(amount):
+    <span class="tk-kw">return</span> amount * <span class="tk-num">1.14</span>
+
+grand = <span class="tk-num">0</span>
+<span class="tk-kw">for</span> a <span class="tk-kw">in</span> [<span class="tk-num">1000</span>, <span class="tk-num">2500</span>, <span class="tk-num">400</span>]:
+    t = with_vat(a)
+    grand += t
+    <span class="tk-bi">print</span>(<span class="tk-str">f&quot;<span class="ph">{a}</span> -&gt; <span class="ph">{t:,.2f}</span>&quot;</span>)
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Grand total: <span class="ph">{grand:,.2f}</span>&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">1000 -&gt; 1,140.00
+2500 -&gt; 2,850.00
+400 -&gt; 456.00
+Grand total: 4,446.00</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-fix">Find the bug</span></div>
+  <div class="p-text">Two bugs. Find them, name each error, and fix the code.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-kw">def</span> average(values)
+    <span class="tk-kw">return</span> <span class="tk-bi">sum</span>(values) / <span class="tk-bi">len</span>(values)
+
+sales = [<span class="tk-num">1200</span>, <span class="tk-num">1800</span>, <span class="tk-num">900</span>]
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Average: &quot;</span> + average(sales))</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><ol><li>Missing colon after <code>def average(values)</code>, a <b>SyntaxError</b>.</li><li>Text + float in the print, a <b>TypeError</b>. Use an f-string.</li></ol></div><div class="code"><div class="code-lbl">One good answer</div><pre><code><span class="tk-kw">def</span> average(values):
+    <span class="tk-kw">return</span> <span class="tk-bi">sum</span>(values) / <span class="tk-bi">len</span>(values)
+
+sales = [<span class="tk-num">1200</span>, <span class="tk-num">1800</span>, <span class="tk-num">900</span>]
+<span class="tk-bi">print</span>(<span class="tk-str">f&quot;Average: <span class="ph">{average(sales)}</span>&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Average: 1300.0</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">6</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Your friend gets <code>NameError: name 'totl' is not defined</code> on line 7. What do you tell them to check, in one sentence?</div>
+  
+  <div class="ruled"><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Line 7 uses <code>totl</code>, which was never created. It's almost certainly a typo for <code>total</code> (or the variable is used before the line that creates it).</p></div></div></details>
+</div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li>Read the <b>last line</b> of an error first: it names the problem and the line.</li><li><b>SyntaxError</b>: a missing colon, quote or bracket. <b>IndentationError</b>: a body that isn't indented.</li><li><b>NameError</b>: a typo, or a variable used too early. <b>TypeError</b>: mixing text and numbers. <b>ZeroDivisionError</b>: dividing by 0, so guard it with an if.</li><li><code>range(len(names))</code> gives the positions 0, 1, 2…, so you can read two lists side by side.</li><li>A real tool is the pieces combined: <b>function + list + loop + if + running total + f-string</b>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">&quot;100&quot; + 50</code></td><td>text + number</td><td><code class="r">TypeError</code></td></tr><tr><td><code class="c">10 / 0</code></td><td>divide by zero</td><td><code class="r">ZeroDivisionError</code></td></tr><tr><td><code class="c">totl</code></td><td>misspelt name</td><td><code class="r">NameError</code></td></tr><tr><td><code class="c">if total &gt; 500 print(&quot;ok&quot;)</code></td><td>missing colon</td><td><code class="r">SyntaxError</code></td></tr><tr><td><code class="c">&quot;100&quot; * 2</code></td><td>text repeated</td><td><code class="r">100100</code></td></tr><tr><td><code class="c">list(range(len([&quot;Mona&quot;, &quot;Omar&quot;, &quot;Laila&quot;])))</code></td><td>positions of a list</td><td><code class="r">[0, 1, 2]</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-15">All weeks' summaries on one page →</a>
+  </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-15">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-15">[{"id": "15-1", "w": 15, "f": "Which part of an error message do you read first?", "b": "The <b>last line<\/b>: it names the error and the line number.", "code": "", "typed": "", "out": "", "err": false}, {"id": "15-2", "w": 15, "f": "Which error?", "b": "The colon is missing.", "code": "<span class=\"tk-kw\">if<\/span> total &gt; <span class=\"tk-num\">500<\/span> <span class=\"tk-bi\">print<\/span>(<span class=\"tk-str\">&quot;ok&quot;<\/span>)", "typed": "", "out": "Python stops with a SyntaxError", "err": true}, {"id": "15-3", "w": 15, "f": "Which error?", "b": "The if body isn't indented.", "code": "<span class=\"tk-kw\">if<\/span> <span class=\"tk-num\">5<\/span> &gt; <span class=\"tk-num\">3<\/span>:\n<span class=\"tk-bi\">print<\/span>(<span class=\"tk-str\">&quot;yes&quot;<\/span>)", "typed": "", "out": "Python stops with a IndentationError", "err": true}, {"id": "15-4", "w": 15, "f": "Which error?", "b": "A misspelt name Python has never seen.", "code": "total = <span class=\"tk-num\">5<\/span>\n<span class=\"tk-bi\">print<\/span>(totl)", "typed": "", "out": "Python stops with a NameError", "err": true}, {"id": "15-5", "w": 15, "f": "Which error?", "b": "Dividing by zero.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">10<\/span> / <span class=\"tk-num\">0<\/span>)", "typed": "", "out": "Python stops with a ZeroDivisionError", "err": true}, {"id": "15-6", "w": 15, "f": "What does this print?", "b": "x is text, so * 2 repeats it.", "code": "x = <span class=\"tk-str\">&quot;100&quot;<\/span>\n<span class=\"tk-bi\">print<\/span>(x * <span class=\"tk-num\">2<\/span>)", "typed": "", "out": "100100", "err": false}, {"id": "15-7", "w": 15, "f": "Avoid dividing by zero?", "b": "Check first with an if, e.g. <code>if units &gt; 0:<\/code>, before dividing.", "code": "", "typed": "", "out": "", "err": false}, {"id": "15-8", "w": 15, "f": "Read two matching lists together?", "b": "Loop over the positions with <code>range(len(names))<\/code> and use <code>names[i]<\/code> and <code>salaries[i]<\/code>.", "code": "names = [<span class=\"tk-str\">&quot;Mona&quot;<\/span>, <span class=\"tk-str\">&quot;Omar&quot;<\/span>]\n<span class=\"tk-kw\">for<\/span> i <span class=\"tk-kw\">in<\/span> <span class=\"tk-bi\">range<\/span>(<span class=\"tk-bi\">len<\/span>(names)):\n    <span class=\"tk-bi\">print<\/span>(i, names[i])", "typed": "", "out": "0 Mona\n1 Omar", "err": false}, {"id": "15-9", "w": 15, "f": "What pieces make up the payroll mini project?", "b": "A function + two lists + a loop + a running total + f-strings.", "code": "", "typed": "", "out": "", "err": false}, {"id": "15-10", "w": 15, "f": "Net pay with 10% tax on 12,000?", "b": "gross − gross × 0.10", "code": "<span class=\"tk-kw\">def<\/span> net_pay(gross, tax_rate=<span class=\"tk-num\">0.10<\/span>):\n    <span class=\"tk-kw\">return<\/span> gross - gross * tax_rate\n<span class=\"tk-bi\">print<\/span>(<span class=\"tk-str\">f&quot;<span class=\"ph\">{net_pay(12000):,.2f}<\/span>&quot;<\/span>)", "typed": "", "out": "10,800.00", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-14.html">← Week 14</a><span></span></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Rues Space · Application Development · Python for Accountants</div>
+</footer>
+<script src="../study.js"></script>
+</body>
+</html>

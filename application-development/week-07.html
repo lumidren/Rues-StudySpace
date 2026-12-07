@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 7: Arithmetic &amp; Financial Calculations | Rues Space</title>
+<meta name="description" content="Week 7 of Python for Accountants explained simply, with questions and on-paper practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=El+Messiri:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap"><nav class="topnav"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-06.html">← Week 6</a><a class="pill" href="week-08.html">Week 8 →</a></div></nav>
+<header class="site">
+  <div class="eyebrow">Week 7 · Python Lecture 3 · Slides 31–44</div>
+  <h1>Arithmetic &amp; Financial Calculations</h1>
+  <div class="sub">Operators, order of operations, rounding, and real money maths</div>
+  <div class="rule"></div>
+</header>
+<div class="friend card">
+  <div class="friend-lbl">If you only remember one thing</div>
+  <p><code>/</code> always gives a decimal. <code>//</code> keeps the <b>whole part</b> and <code>%</code> gives the <b>leftover</b>. Python follows <b>brackets → power → × ÷ → + −</b>, and you should <b>round money before you show it</b>.</p>
+</div>
+<div class="jump">
+  <a href="#explain">① Explanation</a><a href="#questions">② Questions <b>9</b></a><a href="#paper">③ Try it on paper <b>6</b></a><a href="#summary">④ Summary</a><a href="#flashcards">⑤ Flashcards <b>11</b></a>
+</div>
+<section id="explain">
+  <h2 class="part"><span>①</span> Explanation</h2>
+  <article class="card sec"><h3><span class="num">1</span>The arithmetic operators</h3><p>Most of these work like a calculator. The two new ones are <code>//</code> and <code>%</code>. Also, <code>**</code> is power (not <code>^</code>).</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code></td><td>add</td><td><code>1200 + 300</code></td><td>1500</td></tr><tr><td><code>-</code></td><td>subtract</td><td><code>1200 - 300</code></td><td>900</td></tr><tr><td><code>*</code></td><td>multiply</td><td><code>40 * 25</code></td><td>1000</td></tr><tr><td><code>/</code></td><td>divide (always a float)</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td><code>//</code></td><td>floor division: whole part only</td><td><code>7 // 2</code></td><td>3</td></tr><tr><td><code>%</code></td><td>remainder: what's left over</td><td><code>7 % 2</code></td><td>1</td></tr><tr><td><code>**</code></td><td>power</td><td><code>2 ** 3</code></td><td>8</td></tr></tbody></table></div></article><article class="card sec"><h3><span class="num">2</span>// and %: splitting an amount</h3><p class="analogy"><span>Think of it like</span>changing coins into notes. <code>//</code> counts the full notes and <code>%</code> counts the coins left in your hand.</p><p>1,729 piasters: how many full pounds, and how many piasters are left?</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>piasters = <span class="tk-num">1729</span>
+pounds = piasters // <span class="tk-num">100</span>
+left = piasters % <span class="tk-num">100</span>
+<span class="tk-bi">print</span>(pounds, <span class="tk-str">&quot;pounds and&quot;</span>, left, <span class="tk-str">&quot;piasters&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">17 pounds and 29 piasters</pre></div></div><p class="say"><span>Say it like this</span>“Double slash means how many whole times it fits. Percent means what's left over.”</p></article><article class="card sec"><h3><span class="num">3</span>Order of operations</h3><ol><li><code>( )</code> brackets</li><li><code>**</code> power</li><li><code>*  /  //  %</code></li><li><code>+  −</code></li></ol><p>When you're unsure, add brackets. It makes the meaning clear to anyone reading it.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">10</span> + <span class="tk-num">5</span> * <span class="tk-num">2</span>)
+<span class="tk-bi">print</span>((<span class="tk-num">10</span> + <span class="tk-num">5</span>) * <span class="tk-num">2</span>)
+<span class="tk-bi">print</span>(<span class="tk-num">2</span> ** <span class="tk-num">3</span> * <span class="tk-num">10</span>)</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">20
+30
+80</pre></div></div></article><article class="card sec"><h3><span class="num">4</span>Useful built-in functions</h3><ul><li><code>round(x, 2)</code>: round to 2 decimals</li><li><code>max()</code> / <code>min()</code>: the largest and smallest value</li><li><code>abs()</code>: drops the minus sign, which helps when a variance can be either way</li></ul><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">round</span>(<span class="tk-num">1234.5678</span>, <span class="tk-num">2</span>))
+<span class="tk-bi">print</span>(<span class="tk-bi">max</span>(<span class="tk-num">200</span>, <span class="tk-num">450</span>, <span class="tk-num">1209</span>, <span class="tk-num">3245</span>))
+<span class="tk-bi">print</span>(<span class="tk-bi">min</span>(<span class="tk-num">200</span>, <span class="tk-num">450</span>, <span class="tk-num">1209</span>, <span class="tk-num">3245</span>))
+<span class="tk-bi">print</span>(<span class="tk-bi">abs</span>(-<span class="tk-num">343</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">1234.57
+3245
+200
+343</pre></div></div></article><article class="card sec"><h3><span class="num">5</span>Shortcut operators</h3><p><code>balance += 500</code> is short for <code>balance = balance + 500</code>. The same works for <code>-=</code>, <code>*=</code> and <code>/=</code>. You'll use these all the time for running totals.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>balance = <span class="tk-num">10000</span>
+balance += <span class="tk-num">2500</span>   <span class="tk-com"># deposit</span>
+balance -= <span class="tk-num">4000</span>   <span class="tk-com"># withdrawal</span>
+balance *= <span class="tk-num">1.05</span>   <span class="tk-com"># 5% interest</span>
+<span class="tk-bi">print</span>(<span class="tk-bi">round</span>(balance, <span class="tk-num">2</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">8925.0</pre></div></div></article><article class="card sec"><h3><span class="num">6</span>Decimal surprises</h3><p>Computers store decimals in binary, so tiny errors can creep in. That's normal and not a bug in your code. It's the reason <b>money always gets rounded before you show it</b>.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">0.1</span> + <span class="tk-num">0.2</span>)
+<span class="tk-bi">print</span>(<span class="tk-bi">round</span>(<span class="tk-num">0.1</span> + <span class="tk-num">0.2</span>, <span class="tk-num">2</span>))</code></pre></div><div class="out"><div class="code-lbl">Output</div><pre class="out-pre">0.30000000000000004
+0.3</pre></div></div></article><article class="card sec"><h3><span class="num">7</span>Worked example: invoice with 14% VAT</h3><p>3 laptops at 18,500 EGP each, plus 14% VAT. Show the subtotal, the VAT and the total.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>quantity = <span class="tk-num">3</span>
+unit_price = <span class="tk-num">18500</span>
+vat_rate = <span class="tk-num">0.14</span>
+
+subtotal = quantity * unit_price
+vat = subtotal * vat_rate
+total = subtotal + vat
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Subtotal:&quot;</span>, subtotal)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;VAT:&quot;</span>, <span class="tk-bi">round</span>(vat, <span class="tk-num">2</span>))
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Total:&quot;</span>, <span class="tk-bi">round</span>(total, <span class="tk-num">2</span>))</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Subtotal: 55500
+VAT: 7770.0
+Total: 63270.0</pre></details></div></article><article class="card sec"><h3><span class="num">8</span>Worked example: compound interest</h3><p>50,000 EGP at 12% a year for 3 years. Formula: <b>amount = P × (1 + r)<sup>n</sup></b>, written as <code>P * (1 + r) ** n</code>.</p><div class="pair"><div class="code"><div class="code-lbl">Python code</div><pre><code>principal = <span class="tk-num">50000</span>
+rate = <span class="tk-num">0.12</span>
+years = <span class="tk-num">3</span>
+
+amount = principal * (<span class="tk-num">1</span> + rate) ** years
+interest = amount - principal
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Final amount:&quot;</span>, <span class="tk-bi">round</span>(amount, <span class="tk-num">2</span>))
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Interest earned:&quot;</span>, <span class="tk-bi">round</span>(interest, <span class="tk-num">2</span>))</code></pre></div><details class="out predict"><summary>Output · predict it first, then tap</summary><pre class="out-pre">Final amount: 70246.4
+Interest earned: 20246.4</pre></details></div></article>
+  <div class="card traps"><h3>Traps that catch almost everyone</h3><ul><li><code>7 / 2</code> is <b>3.5</b>, and even <code>8 / 2</code> is <b>4.0</b>. Plain division always gives a float.</li><li><code>2 + 3 * 4</code> is <b>14</b>, not 20, because multiplication comes first.</li><li>Power is <code>**</code>. <code>^</code> is something else in Python.</li><li><code>-3 ** 2</code> is <b>−9</b>: the power happens first, then the minus.</li><li>Showing <code>0.30000000000000004</code> on an invoice looks broken, so round money with <code>round(x, 2)</code>.</li></ul></div>
+</section>
+<section id="questions">
+  <h2 class="part"><span>②</span> Questions</h2>
+  <div class="scorebar card"><span>Pick an answer and you'll see right away if it's correct, and why.</span>
+    <span class="score"><b id="score">0</b> / <b id="answered">0</b> correct · 9 questions</span>
+    <button class="ghost-btn" id="resetQuiz">Reset</button></div>
+  <div class="q card" data-q="1">
+  <div class="q-head"><span class="qn">Q1</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">17</span> // <span class="tk-num">5</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>3.4</span></button><button class="opt" data-ok="1"><b>B</b><span>3</span></button><button class="opt" data-ok="0"><b>C</b><span>2</span></button><button class="opt" data-ok="0"><b>D</b><span>4</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> // keeps only the whole part of 3.4.</div>
+</div><div class="q card" data-q="2">
+  <div class="q-head"><span class="qn">Q2</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">17</span> % <span class="tk-num">5</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>3</span></button><button class="opt" data-ok="1"><b>B</b><span>2</span></button><button class="opt" data-ok="0"><b>C</b><span>5</span></button><button class="opt" data-ok="0"><b>D</b><span>0</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 5 fits into 17 three times (15), and 2 is left over.</div>
+</div><div class="q card" data-q="3">
+  <div class="q-head"><span class="qn">Q3</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">2</span> + <span class="tk-num">3</span> * <span class="tk-num">4</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>20</span></button><button class="opt" data-ok="1"><b>B</b><span>14</span></button><button class="opt" data-ok="0"><b>C</b><span>24</span></button><button class="opt" data-ok="0"><b>D</b><span>9</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 3 × 4 = 12 first, then 2 + 12.</div>
+</div><div class="q card" data-q="4">
+  <div class="q-head"><span class="qn">Q4</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">10</span> / <span class="tk-num">4</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>2</span></button><button class="opt" data-ok="1"><b>B</b><span>2.5</span></button><button class="opt" data-ok="0"><b>C</b><span>2.0</span></button><button class="opt" data-ok="0"><b>D</b><span>3</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Plain <code>/</code> gives the exact decimal answer.</div>
+</div><div class="q card" data-q="5">
+  <div class="q-head"><span class="qn">Q5</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">round</span>(<span class="tk-num">1499.456</span>, <span class="tk-num">2</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>1499.45</span></button><button class="opt" data-ok="1"><b>B</b><span>1499.46</span></button><button class="opt" data-ok="0"><b>C</b><span>1499.5</span></button><button class="opt" data-ok="0"><b>D</b><span>1500</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> The third decimal is 6, so the second decimal rounds up.</div>
+</div><div class="q card" data-q="6">
+  <div class="q-head"><span class="qn">Q6</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code>x = <span class="tk-num">200</span>
+x -= <span class="tk-num">50</span>
+x *= <span class="tk-num">2</span>
+<span class="tk-bi">print</span>(x)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>300</span></button><button class="opt" data-ok="0"><b>B</b><span>400</span></button><button class="opt" data-ok="0"><b>C</b><span>250</span></button><button class="opt" data-ok="0"><b>D</b><span>350</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 200 − 50 = 150, then 150 × 2 = 300.</div>
+</div><div class="q card" data-q="7">
+  <div class="q-head"><span class="qn">Q7</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">2</span> ** <span class="tk-num">3</span> + <span class="tk-num">1</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="0"><b>A</b><span>16</span></button><button class="opt" data-ok="1"><b>B</b><span>9</span></button><button class="opt" data-ok="0"><b>C</b><span>7</span></button><button class="opt" data-ok="0"><b>D</b><span>6</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Power first: 2³ = 8, then + 1.</div>
+</div><div class="q card" data-q="8">
+  <div class="q-head"><span class="qn">Q8</span><div class="q-text">Boxes hold 12 items. What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">100</span> // <span class="tk-num">12</span>, <span class="tk-num">100</span> % <span class="tk-num">12</span>)</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>8 4</span></button><button class="opt" data-ok="0"><b>B</b><span>8.33 0</span></button><button class="opt" data-ok="0"><b>C</b><span>4 8</span></button><button class="opt" data-ok="0"><b>D</b><span>8 12</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> 8 full boxes (96 items) and 4 items left over.</div>
+</div><div class="q card" data-q="9">
+  <div class="q-head"><span class="qn">Q9</span><div class="q-text">What is printed?</div></div>
+  <div class="code"><div class="code-lbl">Code</div><pre><code><span class="tk-bi">print</span>(<span class="tk-bi">max</span>(<span class="tk-num">300</span>, <span class="tk-num">1200</span>, <span class="tk-num">950</span>) - <span class="tk-bi">min</span>(<span class="tk-num">300</span>, <span class="tk-num">1200</span>, <span class="tk-num">950</span>))</code></pre></div>
+  <div class="opts"><button class="opt" data-ok="1"><b>A</b><span>900</span></button><button class="opt" data-ok="0"><b>B</b><span>250</span></button><button class="opt" data-ok="0"><b>C</b><span>1500</span></button><button class="opt" data-ok="0"><b>D</b><span>650</span></button></div>
+  <div class="why" hidden><b class="verdict"></b> Largest 1200 minus smallest 300. That's the range of the figures.</div>
+</div>
+</section>
+<section id="paper">
+  <h2 class="part"><span>③</span> Try it yourself on paper</h2>
+  <div class="card paper-intro">
+    <p>Grab a pen and a sheet of paper. <b>Don't run anything.</b> Work each one out by hand, write your answer, and only then open <i>Check your answer</i>. In the exam you won't have a computer to run the code for you, so this is the skill that counts.</p>
+    <div class="print-row"><button class="btn" data-print="sheet">🖨 Print worksheet (no answers)</button><button class="btn ghost" data-print="key">Print answer key</button></div>
+  </div>
+  <div class="ptask card">
+  <div class="p-head"><span class="qn">1</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Work out each line by hand. Watch which ones give a decimal.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">45</span> // <span class="tk-num">7</span>)
+<span class="tk-bi">print</span>(<span class="tk-num">45</span> % <span class="tk-num">7</span>)
+<span class="tk-bi">print</span>(<span class="tk-num">45</span> / <span class="tk-num">9</span>)
+<span class="tk-bi">print</span>(<span class="tk-num">3</span> ** <span class="tk-num">2</span> * <span class="tk-num">2</span>)
+<span class="tk-bi">print</span>((<span class="tk-num">8</span> + <span class="tk-num">2</span>) * <span class="tk-num">3</span> - <span class="tk-num">4</span> / <span class="tk-num">2</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p><code>45 / 9</code> is <b>5.0</b>, not 5, because <code>/</code> always gives a float. The last line contains a <code>/</code>, so it's a float too.</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">6
+3
+5.0
+18
+28.0</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">2</span><span class="kind k-trace">Trace it by hand</span></div>
+  <div class="p-text">Trace <code>balance</code> after every line, then write the output.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code>balance = <span class="tk-num">4000</span>
+balance += <span class="tk-num">1500</span>
+balance -= <span class="tk-num">2500</span>
+balance *= <span class="tk-num">2</span>
+balance //= <span class="tk-num">3</span>
+<span class="tk-bi">print</span>(balance)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="tbl-wrap"><table class="tbl trace"><thead><tr><th>After line</th><th>balance</th></tr></thead><tbody><tr><td>1</td><td>4000</td></tr><tr><td>2</td><td>5500</td></tr><tr><td>3</td><td>3000</td></tr><tr><td>4</td><td>6000</td></tr><tr><td>5</td><td>2000</td></tr></tbody></table></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">2000</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">3</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">A job took <b>250 minutes</b>. Write code using <code>//</code> and <code>%</code> that prints it as hours and minutes.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div class="code"><div class="code-lbl">One good answer</div><pre><code>minutes = <span class="tk-num">250</span>
+hours = minutes // <span class="tk-num">60</span>
+left = minutes % <span class="tk-num">60</span>
+<span class="tk-bi">print</span>(hours, <span class="tk-str">&quot;hours and&quot;</span>, left, <span class="tk-str">&quot;minutes&quot;</span>)</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">4 hours and 10 minutes</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">4</span><span class="kind k-write">Write the code</span></div>
+  <div class="p-text">An item costs 800 EGP. The shop adds a <b>25% markup</b> to get the selling price, then <b>14% VAT</b> on top. Write the code that prints the selling price, the VAT and the total, with money rounded to 2 decimals.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>By hand: 800 × 1.25 = 1,000; 1,000 × 0.14 = 140; 1,000 + 140 = 1,140.</p></div><div class="code"><div class="code-lbl">One good answer</div><pre><code>cost = <span class="tk-num">800</span>
+markup_rate = <span class="tk-num">0.25</span>
+vat_rate = <span class="tk-num">0.14</span>
+
+price = cost * (<span class="tk-num">1</span> + markup_rate)
+vat = price * vat_rate
+total = price + vat
+
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Selling price:&quot;</span>, price)
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;VAT:&quot;</span>, <span class="tk-bi">round</span>(vat, <span class="tk-num">2</span>))
+<span class="tk-bi">print</span>(<span class="tk-str">&quot;Total:&quot;</span>, <span class="tk-bi">round</span>(total, <span class="tk-num">2</span>))</code></pre></div><div class="out"><div class="code-lbl">The fixed / model code prints</div><pre class="out-pre">Selling price: 1000.0
+VAT: 140.0
+Total: 1140.0</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">5</span><span class="kind k-predict">Predict the output</span></div>
+  <div class="p-text">Order of operations. Be careful with the last one.</div>
+  <div class="code"><div class="code-lbl">On paper · don't run it</div><pre><code><span class="tk-bi">print</span>(<span class="tk-num">10</span> - <span class="tk-num">4</span> - <span class="tk-num">2</span>)
+<span class="tk-bi">print</span>(<span class="tk-num">10</span> - (<span class="tk-num">4</span> - <span class="tk-num">2</span>))
+<span class="tk-bi">print</span>(<span class="tk-num">2</span> * <span class="tk-num">3</span> ** <span class="tk-num">2</span>)
+<span class="tk-bi">print</span>(-<span class="tk-num">3</span> ** <span class="tk-num">2</span>)</code></pre></div>
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Minus works left to right: (10 − 4) − 2. Power comes before multiplication: 3² = 9, × 2 = 18. In <code>-3 ** 2</code> the power happens before the minus, so it's −(9).</p></div><div class="out"><div class="code-lbl">Python prints</div><pre class="out-pre">4
+8
+18
+-9</pre></div></div></details>
+</div><div class="ptask card">
+  <div class="p-head"><span class="qn">6</span><span class="kind k-explain">Explain in words</span></div>
+  <div class="p-text">Your friend's invoice shows <code>0.30000000000000004</code>. In two sentences, explain why, and what they should change.</div>
+  
+  <div class="ruled"><i></i><i></i><i></i><i></i></div>
+  <details class="answer"><summary>Check your answer</summary><div class="answer-body"><div><p>Computers store decimals in binary, which can't hold most decimals exactly, so tiny errors appear. That's normal, and the fix is to round money before showing it, e.g. <code>round(total, 2)</code> or an f-string with <code>:.2f</code> (Week 8).</p></div></div></details>
+</div>
+</section>
+<section id="summary">
+  <h2 class="part"><span>④</span> Summary</h2>
+  <div class="card summary">
+    <p class="sum-intro">Everything from this week on one card. Read it the night before, or cover the <i>Result</i> column and test yourself.</p>
+    <div class="sum-cols"><div><div class="sum-lbl">In one minute</div><ul class="sum-points"><li><code>/</code> always gives a float. <code>//</code> keeps the whole part. <code>%</code> gives the remainder. <code>**</code> is power.</li><li>Order: <b>( ) → ** → * / // % → + −</b>. When in doubt, add brackets.</li><li><code>round(x, 2)</code>, <code>max()</code>, <code>min()</code>, <code>abs()</code>: the built-in helpers for money.</li><li><code>+= -= *= /=</code> update a value in place, which is how running totals work.</li><li>Decimals can show tiny errors (<code>0.1 + 0.2</code>), so <b>always round money</b> before showing it.</li><li>Formulas: total with VAT = subtotal × (1 + rate) · compound interest = <code>P * (1 + r) ** n</code>.</li></ul></div><div><div class="sum-lbl">Code to remember</div><div class="tbl-wrap"><table class="tbl cheat"><thead><tr><th>Code</th><th>What it does</th><th>Result</th></tr></thead><tbody><tr><td><code class="c">7 / 2</code></td><td>divide</td><td><code class="r">3.5</code></td></tr><tr><td><code class="c">7 // 2</code></td><td>whole part</td><td><code class="r">3</code></td></tr><tr><td><code class="c">7 % 2</code></td><td>remainder</td><td><code class="r">1</code></td></tr><tr><td><code class="c">2 ** 3</code></td><td>power</td><td><code class="r">8</code></td></tr><tr><td><code class="c">2 + 3 * 4</code></td><td>multiplication first</td><td><code class="r">14</code></td></tr><tr><td><code class="c">round(1234.5678, 2)</code></td><td>round to 2 decimals</td><td><code class="r">1234.57</code></td></tr><tr><td><code class="c">abs(-343)</code></td><td>drop the minus sign</td><td><code class="r">343</code></td></tr><tr><td><code class="c">1729 // 100, 1729 % 100</code></td><td>pounds and piasters</td><td><code class="r">(17, 29)</code></td></tr></tbody></table></div></div></div>
+    <a class="sum-all" href="summary.html#week-7">All weeks' summaries on one page →</a>
+  </div>
+</section>
+<section id="flashcards">
+  <h2 class="part"><span>⑤</span> Flashcards</h2>
+  <div class="deck" data-deck="deck-7">
+  
+  <div class="deck-top">
+    <span>Card <b class="d-pos">1</b> / <b class="d-len">0</b> · <span class="d-known-wrap">✓ <b class="d-known">0</b> known</span></span>
+    <span class="deck-tools"><button class="ghost-btn d-shuffle">Shuffle</button><button class="ghost-btn d-missed" aria-pressed="false">Only unknown</button><button class="ghost-btn d-reset">Reset</button></span>
+  </div>
+  <div class="fc" tabindex="0" role="button" aria-label="Flashcard: press to flip">
+    <div class="fc-inner"><div class="fc-face fc-front"></div><div class="fc-face fc-back"></div></div>
+  </div>
+  <div class="deck-done card" hidden><b>You know every card in this deck.</b> <button class="btn d-restart">Start over</button></div>
+  <div class="deck-nav"><button class="pill d-prev">← Prev</button><button class="btn d-flip">Flip</button><button class="pill d-next">Next →</button></div>
+  <div class="deck-judge" hidden><button class="btn ghost d-again">↺ Still learning</button><button class="btn good d-got">✓ Got it</button></div>
+  <p class="deck-keys">Tap the card or press <kbd>Space</kbd> to flip · <kbd>←</kbd> <kbd>→</kbd> to move · progress is saved on this device</p>
+</div>
+<script type="application/json" id="deck-7">[{"id": "7-1", "w": 7, "f": "What does this print?", "b": "Plain / always gives a float.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">7<\/span> / <span class=\"tk-num\">2<\/span>)", "typed": "", "out": "3.5", "err": false}, {"id": "7-2", "w": 7, "f": "What does this print?", "b": "// keeps only the whole part.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">17<\/span> // <span class=\"tk-num\">5<\/span>)", "typed": "", "out": "3", "err": false}, {"id": "7-3", "w": 7, "f": "What does this print?", "b": "% gives the remainder: 17 − 15 = 2.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">17<\/span> % <span class=\"tk-num\">5<\/span>)", "typed": "", "out": "2", "err": false}, {"id": "7-4", "w": 7, "f": "What does <code>**<\/code> mean?", "b": "Power.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">2<\/span> ** <span class=\"tk-num\">3<\/span>)", "typed": "", "out": "8", "err": false}, {"id": "7-5", "w": 7, "f": "Order of operations?", "b": "<b>( )<\/b> → <b>**<\/b> → <b>* / // %<\/b> → <b>+ −<\/b>", "code": "", "typed": "", "out": "", "err": false}, {"id": "7-6", "w": 7, "f": "What does this print?", "b": "Multiplication first: 3 × 4 = 12, then + 2.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">2<\/span> + <span class=\"tk-num\">3<\/span> * <span class=\"tk-num\">4<\/span>)", "typed": "", "out": "14", "err": false}, {"id": "7-7", "w": 7, "f": "Round 1234.5678 to 2 decimals?", "b": "<code>round(x, 2)<\/code>", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-bi\">round<\/span>(<span class=\"tk-num\">1234.5678<\/span>, <span class=\"tk-num\">2<\/span>))", "typed": "", "out": "1234.57", "err": false}, {"id": "7-8", "w": 7, "f": "What does <code>balance += 500<\/code> mean?", "b": "<code>balance = balance + 500<\/code>. Same idea for <code>-= *= /=<\/code>.", "code": "", "typed": "", "out": "", "err": false}, {"id": "7-9", "w": 7, "f": "Why does this show a long decimal?", "b": "Computers store decimals in binary, so tiny errors appear. Always round money.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">0.1<\/span> + <span class=\"tk-num\">0.2<\/span>)", "typed": "", "out": "0.30000000000000004", "err": false}, {"id": "7-10", "w": 7, "f": "Compound interest formula in Python?", "b": "<code>amount = P * (1 + r) ** n<\/code>", "code": "", "typed": "", "out": "", "err": false}, {"id": "7-11", "w": 7, "f": "Split 1729 piasters into pounds and piasters?", "b": "Whole pounds with //, leftover piasters with %.", "code": "<span class=\"tk-bi\">print<\/span>(<span class=\"tk-num\">1729<\/span> // <span class=\"tk-num\">100<\/span>, <span class=\"tk-num\">1729<\/span> % <span class=\"tk-num\">100<\/span>)", "typed": "", "out": "17 29", "err": false}]</script>
+  <a class="sum-all" href="flashcards.html">Mix flashcards from every week →</a>
+</section><nav class="topnav bottom"><a class="pill home" href="index.html">All weeks</a><div class="pn"><a class="pill" href="week-06.html">← Week 6</a><a class="pill" href="week-08.html">Week 8 →</a></div></nav></div>
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="arabic-dua" lang="ar">لا تَنْسَوْنَا مِنْ صَالِحِ دُعَائِكُمْ</div>
+  <div class="credits">Designed &amp; Crafted by <span class="author-name">lumidren</span></div>
+  <div class="footer-meta">Rues Space · Application Development · Python for Accountants</div>
+</footer>
+<script src="../study.js"></script>
+</body>
+</html>
