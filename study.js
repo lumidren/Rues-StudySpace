@@ -7,6 +7,22 @@
   function $(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
+  // ---- Night mode: follows the device until the button is used ----
+  var root = document.documentElement, night = document.querySelector('.night');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  function savedTheme() { try { return localStorage.getItem('rues-theme'); } catch (e) { return null; } }
+  function setTheme(theme) { root.dataset.theme = theme; night.setAttribute('aria-pressed', theme === 'dark'); }
+  function syncTheme() { setTheme(savedTheme() || (systemDark.matches ? 'dark' : 'light')); }
+  night.addEventListener('click', function () {
+    var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('rues-theme', theme); } catch (e) {}
+    setTheme(theme);
+  });
+  systemDark.addEventListener('change', syncTheme);
+  window.addEventListener('pageshow', syncTheme);       // coming back with the Back button
+  window.addEventListener('storage', syncTheme);        // changed in another tab
+  syncTheme();
+
   // Show a question as marked. picked is null when it was left blank.
   function mark(card, picked) {
     var right = Number(card.dataset.a), ok = picked === right;
