@@ -11,6 +11,7 @@ A calm, light-pink study space for the Entrepreneurship & Innovation final.
   a one-line correction. Progress is saved in the browser, and mistakes can be retried on their own.
 - **Mock exam**: random questions by topic, type and length, marked only when handed in.
 - **Case studies**: five scenarios with room to write an answer before opening the suggested one.
+- **Night mode**: follows the device, or use the moon button; the choice is remembered.
 
 ## Building
 

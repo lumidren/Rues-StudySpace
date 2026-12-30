@@ -22,6 +22,11 @@ TOPICS = json.loads((HERE / "bank.json").read_text(encoding="utf-8"))
 FONTS = ("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900"
          "&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=El+Messiri:wght@500;600&display=swap")
 
+# Runs before the page is drawn, so night mode never flashes white.
+THEME_JS = ("(function(){var t;try{t=localStorage.getItem('rues-theme')}catch(e){}"
+            "document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()")
+NIGHT = '<button type="button" class="night" aria-label="Night mode" title="Night mode"></button>'
+
 N_TF = sum(len(t["tf"]) for t in TOPICS)
 N_MCQ = sum(len(t["mcq"]) for t in TOPICS)
 
@@ -60,6 +65,7 @@ def shell(title, body, desc, base="../", meta=f"Rues Space · {COURSE}"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{esc(FONTS)}" rel="stylesheet">
+<script>{THEME_JS}</script>
 <link rel="stylesheet" href="{base}style.css">
 </head>
 <body>
@@ -86,7 +92,7 @@ def header(eyebrow, title, sub):
 
 
 def topnav(right=""):
-    return f'<nav class="topnav"><a class="pill" href="../index.html">← Rues Space</a><div class="pn">{right}</div></nav>'
+    return f'<nav class="topnav"><a class="pill" href="../index.html">← Home</a><div class="pn">{right}{NIGHT}</div></nav>'
 
 
 def questions_of(t):
@@ -210,6 +216,7 @@ def render_home():
     stats = "".join(f"<div><b>{v}</b><span>{lbl}</span></div>"
                     for v, lbl in [(len(TOPICS), "topics"), (N_TF, "true / false"), (N_MCQ, "multiple choice"), (len(CASES), "case studies")])
     body = f"""<div class="wrap">
+<div class="home-top">{NIGHT}</div>
 <header class="site home-hero">
   <div class="eyebrow">Study space</div>
   <h1>Rues Space</h1>
