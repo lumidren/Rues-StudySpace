@@ -290,6 +290,14 @@ const PLACES = {
 // Azimuth and tilt used to bring a month to the front.
 const FACING = Array.from({ length: 13 }, () => [0, .16]);
 
+// The birthday candle stands in October's marigold; the scene lights it.
+const CANDLE = (([, step], r) => ({ x: cos(step * TAU / 6) * r, z: sin(step * TAU / 6) * r, y: .2, tall: .3 }))(PLACES[9], .82);
+function candle() {
+  const wax = ink('#fff6f0', 'paper'), stripe = ink('#ff6f9c', 'paper'), { x, y, z, tall } = CANDLE;
+  surf(WORLD, (s, t) => [x + .036 * cos(TAU * t), y + tall * s, z + .036 * sin(TAU * t)],
+    (s, t) => [(s * 3.2 + t) % 1 < .4 ? stripe : wax, 1.3], 9, DENSITY * 1.5);
+}
+
 (function build() {
   paper();
   // Dark heart of the bouquet, so nothing shows through.
@@ -314,4 +322,5 @@ const FACING = Array.from({ length: 13 }, () => [0, .16]);
     const a = (i + .25) * TAU / 12;
     leaf([cos(a) * .45, i % 2 ? -.02 : .1, sin(a) * .45], [cos(a), i % 2 ? .12 : .5, sin(a)], .44, .1);
   }
+  candle();
 })();

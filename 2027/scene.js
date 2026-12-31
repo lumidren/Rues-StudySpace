@@ -13,6 +13,7 @@ const LUCK = Float32Array.from({ length: N }, rnd);
 const OLD = ink('#9a8bab'), NEW = ['#ff7fa6', '#ff98a4', '#ffb397', '#ffcd84'].map(h => ink(h));
 const EMBER = COLORS.length; ['#ff7fa6', '#ff98a4', '#ffb397', '#ffcd84'].forEach(h => ink(h, 'spark'));
 const STAR = ink('#d9d2ee', 'spark'), HEART = ink('#ff5f8a', 'heart');
+const FLAME = ink('#ffb02e'), CORE = ink('#fff3c4'), SMOKE = ink('#b8adc4', 'spark');
 const SPARKS = ['#ff8fb0', '#ffd27a', '#a98bff', '#8fd8ff', '#ffffff', '#ff7a5c'].map(h => ink(h, 'spark'));
 
 /* ---------- the year ---------- */
@@ -173,7 +174,7 @@ function begin() {
 function story(dt) {
   if (stage === 'year') {
     once('flip', TURN * .75, () => {
-      $('title').classList.add('on'); say(TITLE);
+      $('title').classList.add('on'); say($('title').textContent);
       for (let i = 0; i < 9; i++)
         firework(W * (.14 + .72 * ((i * .618) % 1)), H * (.2 + .42 * ((i * .37) % 1)), i * .34);
     });
@@ -256,6 +257,38 @@ function drawPoints() {
 }
 
 const behind = (a, b) => who[a] !== who[b] && depth[b] - depth[a] > .05;
+// The candle: a flickering flame, or a little smoke once it is blown out.
+let wishedAt = -1;
+function drawCandle() {
+  if (stage !== 'bouquet') return;
+  const cy = cos(yaw), sy = sin(yaw), ct = cos(tilt), st = sin(tilt), S = unit * zoom;
+  const dot = (dx, dy, color, level) => {
+    const x = CANDLE.x * cy - CANDLE.z * sy + dx, z1 = CANDLE.x * sy + CANDLE.z * cy, y = CANDLE.y + CANDLE.tall + dy - .14;
+    const z2 = y * st + z1 * ct + .03, persp = 5.2 / (5.2 - z2);
+    put(midX + x * S * persp, midY - (y * ct - z1 * st - lift) * S * persp, z2, color, dimmed === 9 ? level : level - dim * 3.1, 9, 0);
+  };
+  if (wishedAt < 0) {
+    const lean = calm ? 0 : sin(clock * 5.3) * .012 + sin(clock * 11.7) * .008, high = .15 + (calm ? 0 : sin(clock * 8.1) * .015);
+    for (let k = 0; k <= 1; k += .06) {
+      const w = .042 * sin(PI * (.18 + .82 * k)) ** .8;
+      for (let u = -1; u <= 1; u += .25) dot(u * w + lean * k * k * 2, .015 + high * k, k < .5 && abs(u) < .6 ? CORE : FLAME, 6);
+    }
+  } else {
+    const t = clock - wishedAt;
+    for (let i = 0; i < 9; i++) {
+      const a = t - i * .16;
+      if (a > 0 && a < 2.4) dot(sin(a * 4 + i) * .03 * a, .03 + a * .17, SMOKE, 5 - a * 2);
+    }
+  }
+}
+function wish() {
+  if (chosen !== 9 || wishedAt >= 0) return;
+  wishedAt = clock;
+  $('wish').hidden = true;
+  type($('note'), WISHED); say(WISHED);
+  for (let i = 0; i < 7; i++) firework(W * (.15 + .7 * ((i * .618 + .2) % 1)), H * (.14 + .3 * ((i * .37) % 1)), .5 + i * .28);
+}
+
 function paint() {
   // Close one-cell gaps inside a shape.
   near.fill(0);
@@ -281,6 +314,7 @@ function tick(dt) {
   depth.fill(-100); who.fill(-1);
   drawSky(dt);
   drawPoints();
+  drawCandle();
   paint();
 }
 let last = 0;
@@ -304,10 +338,12 @@ function type(el, text) {
   step(); typing = setInterval(step, 28);
 }
 const today = new Date(), startAt = today.getFullYear() === 2027 ? today.getMonth() : 0;
+const herDay = today.getMonth() === 9 && today.getDate() === 17;
 
 function showWhole() {
   chosen = -1; $('card').hidden = true; $('whole').hidden = false;
-  type($('intro'), INTRO); say(INTRO);
+  const words = herDay ? BIRTHDAY_INTRO : INTRO;
+  type($('intro'), words); say(words);
 }
 function choose(m) {
   if (stage !== 'bouquet') return;
@@ -315,12 +351,16 @@ function choose(m) {
   const n = NOTES[m];
   chosen = m; settled = false; spin = 0;
   $('whole').hidden = true; $('card').hidden = false;
-  $('month').textContent = n.month; $('flower').textContent = n.flower;
-  type($('note'), n.note); say(`${n.month}, ${n.flower}. ${n.note}`);
-  $('prev').textContent = m ? `‹ ${NOTES[m - 1].month}` : '‹ All of them';
-  $('next').textContent = m === 12 ? 'All of them ›' : m === 11 ? 'One more ›' : `${NOTES[m + 1].month} ›`;
+  wishedAt = -1; $('wish').hidden = m !== 9;          // the candle is lit again on every visit
+  $('month').textContent = n.heading || n.month; $('flower').textContent = n.flower;
+  type($('note'), n.note); say(`${n.heading || n.month}, ${n.flower}. ${n.note}`);
+  // October needs room for the wish button, so its neighbours are shortened.
+  const name = k => m === 9 ? NOTES[k].month.slice(0, 3) : NOTES[k].month;
+  $('prev').textContent = m ? `‹ ${name(m - 1)}` : '‹ All of them';
+  $('next').textContent = m === 12 ? 'All of them ›' : m === 11 ? 'One more ›' : `${name(m + 1)} ›`;
 }
-$('title').textContent = TITLE;
+$('title').textContent = herDay ? BIRTHDAY_TITLE : TITLE;
+$('wish').onclick = () => { wish(); $('next').focus({ preventScroll: true }); };
 $('first').textContent = `Start with ${NOTES[startAt].month}`;
 $('go').onclick = begin;
 $('first').onclick = () => { choose(startAt); $('next').focus({ preventScroll: true }); };
@@ -361,7 +401,8 @@ function release(e) {
   if (!tap) return;
   if (stage === 'start') return begin();
   const m = stage === 'bouquet' ? ownerAt(e.clientX, e.clientY) : -2;
-  if (m >= 0) choose(m);
+  if (m === 9 && chosen === 9) wish();
+  else if (m >= 0) choose(m);
   else if (m === -2) firework(e.clientX, e.clientY);   // empty sky
 }
 canvas.addEventListener('pointerup', release);
